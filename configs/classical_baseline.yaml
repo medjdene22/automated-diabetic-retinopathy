@@ -1,0 +1,20 @@
+# Stage 02 - classical descriptor baseline (src/features/classical_baseline.py)
+# Descriptors computed inside the fundus disc on a 256 px copy, CLAHE (clip 2.0, 8x8
+# tiles) on the green channel. 414 values per image in total.
+descriptors:
+  colour: 38        # HSV histograms (16 hue + 8 sat + 8 value bins) + RGB mean/std
+  texture: 40       # LBP (8pt r=1, 16pt r=2) + GLCM (6 props x 2 dist, mean over 4 angles)
+  hog: 324          # green channel, 128 px, 9 orientations, 32 px cells, 2x2 blocks
+  lesion_proxies: 12 # top-hat/black-hat bright+dark spot stats (7 px and 15 px kernels)
+classifiers:
+  logreg:
+    Cs: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0]   # tuned on DDR val
+    class_weight: balanced
+    max_iter: 3000
+  svm_rbf:
+    Cs: [0.3, 1.0, 3.0, 10.0]                       # tuned on DDR val
+    class_weight: balanced
+    probability: true   # Platt scaling, internal 3-fold CV on DDR train
+train: DDR train only
+selection: C chosen on DDR val; test sets evaluated once
+output: results/classical_baseline.csv, results/classical_ablation.csv, features/classical.npz
