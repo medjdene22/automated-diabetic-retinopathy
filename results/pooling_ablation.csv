@@ -1,0 +1,13 @@
+backbone,pooling,dims,val_qwk
+RETFound-DINOv2,cls,1024,0.8144
+RETFound-DINOv2,mean,1024,0.8285
+RETFound-DINOv2,both,2048,0.8351
+DINOv2,cls,1024,0.8345
+DINOv2,mean,1024,0.8254
+DINOv2,both,2048,0.8397
+RETFound-MAE,cls,1024,0.7776
+RETFound-MAE,mean,1024,0.8038
+RETFound-MAE,both,2048,0.8116
+DINOv3,cls,1024,0.8323
+DINOv3,mean,1024,0.8255
+DINOv3,both,2048,0.8394

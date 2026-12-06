@@ -1,0 +1,25 @@
+# Stage 03 - frozen embeddings + linear probes (src/models/linear_probes.py)
+# All ViTs take 224 px for a fair comparison. Pooling "cls+patch_mean" won for every
+# backbone. C below is the value selected on DDR val for each backbone.
+backbones:
+  DINOv2:
+    checkpoint: timm vit_large_patch14_dinov2.lvd142m
+    embedding_dim: 2048   # cls token + patch-token mean concatenated
+    C: 0.01
+  RETFound-DINOv2:
+    checkpoint: RETFound_dinov2_meh   # gated on Hugging Face, request in week 0
+    C: 0.03
+  RETFound-MAE:
+    checkpoint: RETFound_mae_meh
+    C: 0.003
+  DINOv3:
+    checkpoint: timm vit_large_patch16_dinov3.lvd1689m   # HF licence may need HF_TOKEN
+    C: 0.01
+probe:
+  pooling: cls_patch_mean_concat   # ablated vs cls-only and mean-only on DDR val
+  input_size: 224
+  max_iter: 3000
+label_efficiency: [0.01, 0.10, 1.0]   # fraction of DDR train labels (stage 03, section 6)
+train: DDR train only
+selection: C chosen on DDR val; Messidor-2/APTOS evaluated once, zero-shot
+output: results/linear_probe.csv, results/label_efficiency.csv, embeddings/<backbone>.npz

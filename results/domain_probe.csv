@@ -1,0 +1,6 @@
+features,dataset_id_bal_acc
+RETFound-DINOv2,0.9838
+DINOv2,0.9753
+RETFound-MAE,0.992
+DINOv3,0.9729
+Classical (nb 02),0.9149
