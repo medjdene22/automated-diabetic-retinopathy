@@ -1,0 +1,40 @@
+{
+ "seed": 0,
+ "best_epoch": 13,
+ "best_val_qwk": 0.9213614469254322,
+ "temperature": 1.006888747215271,
+ "stopped": "early stop at epoch 19",
+ "hours": 2.7412367514769236,
+ "backbone": "DINOv2",
+ "loss": "ce",
+ "checkpoint": "timm vit_large_patch14_dinov2.lvd142m",
+ "run": "DINOv2_ce_img336",
+ "img_size": 336,
+ "ema": false,
+ "aug": "base",
+ "hp": {
+  "epochs": 20,
+  "warmup_epochs": 3,
+  "batch_per_gpu": 8,
+  "eff_batch": 32,
+  "blr": 0.005,
+  "layer_decay": 0.65,
+  "weight_decay": 0.05,
+  "drop_path": 0.2,
+  "min_lr": 1e-06,
+  "img_size": 336,
+  "patience": 6,
+  "tta_hflip": true,
+  "grad_checkpointing": false,
+  "ema": false,
+  "ema_decay": 0.998,
+  "aug": "base"
+ },
+ "torch": "2.11.0+cu130",
+ "timm": "1.0.30",
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "debug": false
+}

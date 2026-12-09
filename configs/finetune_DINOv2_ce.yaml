@@ -1,0 +1,32 @@
+# One YAML per fine-tuning experiment (values recorded in each seed's done.json).
+run: "DINOv2_ce"
+backbone: "DINOv2"
+loss: "ce"
+checkpoint: "timm vit_large_patch14_dinov2.lvd142m"
+img_size: None
+seeds:
+  - 0
+  - 1
+  - 2
+selection: "best epoch by DDR val QWK; temperature + referable threshold fitted on DDR val"
+train: "DDR train only"
+hp:
+  epochs: 20
+  warmup_epochs: 3
+  batch_per_gpu: 16
+  eff_batch: 32
+  blr: 0.005
+  layer_decay: 0.65
+  weight_decay: 0.05
+  drop_path: 0.2
+  min_lr: 1e-06
+  img_size: 224
+  patience: 6
+  tta_hflip: true
+recorded:
+  torch: "2.11.0+cu130"
+  timm: "1.0.30"
+  gpus:
+    - "Tesla T4"
+    - "Tesla T4"
+  best_val_qwk_seed0: 0.9159304851005655

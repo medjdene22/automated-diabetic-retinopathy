@@ -1,0 +1,9 @@
+# Ablation (1 seed): DINOv2 @224 px with MSE (expected-grade regression) loss instead
+# of cross-entropy, everything else as configs/finetune_DINOv2_ce.yaml.
+run: DINOv2_mse
+backbone: DINOv2
+checkpoint: timm vit_large_patch14_dinov2.lvd142m
+loss: mse
+img_size: 224
+seeds: [0]
+note: inside seed noise of the CE default; worse calibration (ECE rose with temperature scaling) - not used

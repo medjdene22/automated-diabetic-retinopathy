@@ -1,0 +1,13 @@
+# Ablation (1 seed): DINOv2 @224 px CE + EMA (decay 0.998) + strong augmentation
+# (stronger colour jitter, autocontrast, blur, per-channel gain), else as
+# configs/finetune_DINOv2_ce.yaml.
+run: DINOv2_ce_ema_augstrong
+backbone: DINOv2
+checkpoint: timm vit_large_patch14_dinov2.lvd142m
+loss: ce
+img_size: 224
+ema: true
+ema_decay: 0.998
+aug: strong
+seeds: [0]
+note: inside seed noise of the CE default - not used
