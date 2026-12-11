@@ -1,0 +1,4 @@
+blend,inputs,C,class_weight,val_qwk_cv
+Blend on val: FT DINOv3_ce_img336 (1 seeds) alone (recalibration only),FT DINOv3_ce_img336 (1 seeds),1.0,None,0.9562
+Blend on val: FT DINOv3_ce_img336 (1 seeds) + frozen LR probes,FT DINOv3_ce_img336 (1 seeds) + Base | LR RETFound-DINOv2 + Base | LR DINOv2,1.0,None,0.9585
+Blend on val: all fine-tuned runs,FT DINOv2_ce (3 seeds) + FT RETFound-DINOv2_ce (3 seeds) + FT DINOv2_ce_img336 (3 seeds) + FT DINOv3_ce_img336 (1 seeds),1.0,None,0.9674

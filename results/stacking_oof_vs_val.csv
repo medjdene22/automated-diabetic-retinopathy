@@ -1,0 +1,8 @@
+base_model,oof_qwk,val_qwk,convergence_warnings
+LR RETFound-DINOv2,0.7929,0.8351,0
+LR DINOv2,0.8062,0.8397,0
+LR RETFound-MAE,0.7523,0.8116,0
+LR DINOv3,0.8042,0.8394,0
+XGB PCA128 RETFound-DINOv2,0.7771,0.827,0
+LR Classical,0.5611,0.6714,0
+kNN cosine RETFound-DINOv2 (CBIR stand-in),0.7185,0.7311,0

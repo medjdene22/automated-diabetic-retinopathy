@@ -1,0 +1,24 @@
+# Stage 05 - Family 2 ensembles on frozen features (src/ensembles/ensembles.py)
+features:
+  pca_dim: 128            # PCA fitted on DDR train only, per backbone (and classical set)
+  sets: [RETFound-DINOv2, DINOv2, RETFound-MAE, DINOv3, classical]
+bagging:
+  model: RandomForest    # out-of-bag QWK reported next to DDR val/test
+  oob_score: true
+boosting:
+  model: XGBoost
+  early_stopping: DDR val   # best iteration on val, single final evaluation
+stacking:
+  folds: 5                  # stratified out-of-fold predictions on DDR train
+  meta_learner: LogisticRegression(max_iter=3000)
+  variants:
+    probes_only: 3 base probes
+    no_classical: 5 base models
+    with_classical: 6 base models
+    probes_plus_dinov3: 4-7 base models   # as run in the final notebook 05
+fine_tuned_combinations:    # Part B/C of stage 05
+  average_backbones: [DINOv2@224, RETFound-DINOv2@224]
+  expected_grade_decoding: cut-points tuned on DDR val  # improves DDR, hurts externals - not used
+  val_blend: 5-fold CV inside DDR val                   # rejected: did not transfer
+train: DDR train only (stacking meta-learner on out-of-fold predictions only)
+output: results/family2_all_models.csv, results/bagging_oob.csv, results/master_table.csv

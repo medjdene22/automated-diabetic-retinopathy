@@ -1,0 +1,5 @@
+variant,n_base_models,meta_C,val_qwk,test_qwk
+Stack (all base models),7,0.003,0.866,0.7823
+Stack (LR on embeddings only),4,0.003,0.8667,0.7934
+Stack (no classical),6,0.01,0.8658,0.7829
+Stack (no kNN),6,0.01,0.8667,0.7891

@@ -1,0 +1,163 @@
+reference,model,eval_set,d_qwk,ci,significant
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 RETFound-DINOv2,DDR test,-0.1919,"[-0.213, -0.170]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 RETFound-DINOv2,Messidor-2,-0.1438,"[-0.184, -0.102]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 RETFound-DINOv2,APTOS,-0.0211,"[-0.038, -0.004]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 DINOv2,DDR test,-0.2467,"[-0.266, -0.226]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 DINOv2,Messidor-2,-0.294,"[-0.351, -0.243]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 DINOv2,APTOS,-0.0831,"[-0.102, -0.064]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 RETFound-MAE,DDR test,-0.2844,"[-0.308, -0.262]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 RETFound-MAE,Messidor-2,-0.4885,"[-0.542, -0.435]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 RETFound-MAE,APTOS,-0.2234,"[-0.248, -0.200]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 DINOv3,DDR test,-0.2428,"[-0.264, -0.222]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 DINOv3,Messidor-2,-0.2544,"[-0.312, -0.202]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | PCA128 DINOv3,APTOS,-0.0627,"[-0.080, -0.045]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | Classical,DDR test,-0.3343,"[-0.358, -0.311]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | Classical,Messidor-2,-0.443,"[-0.507, -0.375]",True
+best single frozen model: Base | LR DINOv2,Bagging RF | Classical,APTOS,-0.2603,"[-0.285, -0.236]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 RETFound-DINOv2,DDR test,-0.0846,"[-0.104, -0.066]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 RETFound-DINOv2,Messidor-2,-0.0575,"[-0.096, -0.019]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 RETFound-DINOv2,APTOS,-0.0001,"[-0.016, 0.015]",False
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 DINOv2,DDR test,-0.0994,"[-0.115, -0.083]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 DINOv2,Messidor-2,-0.0982,"[-0.140, -0.061]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 DINOv2,APTOS,-0.0525,"[-0.068, -0.036]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 RETFound-MAE,DDR test,-0.1332,"[-0.154, -0.112]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 RETFound-MAE,Messidor-2,-0.2229,"[-0.278, -0.166]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 RETFound-MAE,APTOS,-0.2486,"[-0.271, -0.226]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 DINOv3,DDR test,-0.0817,"[-0.099, -0.065]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 DINOv3,Messidor-2,-0.1145,"[-0.158, -0.073]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | PCA128 DINOv3,APTOS,-0.0174,"[-0.032, -0.002]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | Classical,DDR test,-0.2591,"[-0.286, -0.233]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | Classical,Messidor-2,-0.3193,"[-0.385, -0.263]",True
+best single frozen model: Base | LR DINOv2,Boosting XGB | Classical,APTOS,-0.2118,"[-0.235, -0.190]",True
+best single frozen model: Base | LR DINOv2,Stack (all base models),DDR test,0.0411,"[0.030, 0.053]",True
+best single frozen model: Base | LR DINOv2,Stack (all base models),Messidor-2,0.004,"[-0.028, 0.035]",False
+best single frozen model: Base | LR DINOv2,Stack (all base models),APTOS,-0.0129,"[-0.025, -0.001]",True
+best single frozen model: Base | LR DINOv2,Stack (LR on embeddings only),DDR test,0.0522,"[0.041, 0.063]",True
+best single frozen model: Base | LR DINOv2,Stack (LR on embeddings only),Messidor-2,0.0062,"[-0.023, 0.036]",False
+best single frozen model: Base | LR DINOv2,Stack (LR on embeddings only),APTOS,-0.0142,"[-0.026, -0.002]",True
+best single frozen model: Base | LR DINOv2,Stack (no classical),DDR test,0.0418,"[0.031, 0.053]",True
+best single frozen model: Base | LR DINOv2,Stack (no classical),Messidor-2,0.0004,"[-0.030, 0.031]",False
+best single frozen model: Base | LR DINOv2,Stack (no classical),APTOS,-0.0078,"[-0.019, 0.005]",False
+best single frozen model: Base | LR DINOv2,Stack (no kNN),DDR test,0.048,"[0.037, 0.059]",True
+best single frozen model: Base | LR DINOv2,Stack (no kNN),Messidor-2,0.0019,"[-0.028, 0.034]",False
+best single frozen model: Base | LR DINOv2,Stack (no kNN),APTOS,-0.0036,"[-0.015, 0.008]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (all base models),DDR test,-0.079,"[-0.092, -0.066]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (all base models),Messidor-2,-0.0977,"[-0.135, -0.063]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (all base models),APTOS,-0.0702,"[-0.080, -0.060]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (LR on embeddings only),DDR test,-0.0678,"[-0.081, -0.055]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (LR on embeddings only),Messidor-2,-0.0955,"[-0.133, -0.060]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (LR on embeddings only),APTOS,-0.0716,"[-0.081, -0.061]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (no classical),DDR test,-0.0782,"[-0.091, -0.065]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (no classical),Messidor-2,-0.1013,"[-0.139, -0.067]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (no classical),APTOS,-0.0652,"[-0.075, -0.055]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (no kNN),DDR test,-0.0721,"[-0.085, -0.059]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (no kNN),Messidor-2,-0.0998,"[-0.137, -0.065]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Stack (no kNN),APTOS,-0.061,"[-0.071, -0.050]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT RETFound-DINOv2_ce (3 seeds),DDR test,-0.02,"[-0.032, -0.008]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT RETFound-DINOv2_ce (3 seeds),Messidor-2,-0.0817,"[-0.122, -0.045]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT RETFound-DINOv2_ce (3 seeds),APTOS,-0.0711,"[-0.082, -0.060]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2_ce_img336 (3 seeds),DDR test,0.0408,"[0.031, 0.051]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2_ce_img336 (3 seeds),Messidor-2,0.0682,"[0.037, 0.097]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2_ce_img336 (3 seeds),APTOS,0.0066,"[0.000, 0.013]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv3_ce_img336 (1 seeds),DDR test,0.0352,"[0.025, 0.045]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv3_ce_img336 (1 seeds),Messidor-2,0.0029,"[-0.031, 0.035]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv3_ce_img336 (1 seeds),APTOS,-0.0011,"[-0.008, 0.006]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights),DDR test,0.0019,"[-0.007, 0.011]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights),Messidor-2,0.006,"[-0.020, 0.033]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights),APTOS,-0.0064,"[-0.013, -0.000]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights),DDR test,0.045,"[0.035, 0.054]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights),Messidor-2,0.0505,"[0.021, 0.083]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights),APTOS,0.0068,"[0.000, 0.013]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT all runs (equal weights),DDR test,0.0326,"[0.025, 0.040]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT all runs (equal weights),Messidor-2,0.062,"[0.035, 0.089]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT all runs (equal weights),APTOS,0.0059,"[0.000, 0.011]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2_ce (3 seeds) [decoded],DDR test,0.014,"[0.009, 0.020]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2_ce (3 seeds) [decoded],Messidor-2,-0.0071,"[-0.022, 0.008]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2_ce (3 seeds) [decoded],APTOS,-0.013,"[-0.018, -0.007]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT RETFound-DINOv2_ce (3 seeds) [decoded],DDR test,-0.0005,"[-0.012, 0.011]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),FT RETFound-DINOv2_ce (3 seeds) [decoded],Messidor-2,-0.096,"[-0.135, -0.060]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT RETFound-DINOv2_ce (3 seeds) [decoded],APTOS,-0.1135,"[-0.125, -0.102]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2_ce_img336 (3 seeds) [decoded],DDR test,0.0561,"[0.046, 0.067]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2_ce_img336 (3 seeds) [decoded],Messidor-2,0.0428,"[0.013, 0.073]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2_ce_img336 (3 seeds) [decoded],APTOS,-0.0085,"[-0.016, -0.002]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv3_ce_img336 (1 seeds) [decoded],DDR test,0.0343,"[0.025, 0.043]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv3_ce_img336 (1 seeds) [decoded],Messidor-2,0.0169,"[-0.013, 0.048]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv3_ce_img336 (1 seeds) [decoded],APTOS,-0.0074,"[-0.015, 0.000]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights) [decoded],DDR test,0.0273,"[0.019, 0.035]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights) [decoded],Messidor-2,-0.0141,"[-0.040, 0.013]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights) [decoded],APTOS,-0.0366,"[-0.044, -0.030]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights) [decoded],DDR test,0.0544,"[0.045, 0.064]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights) [decoded],Messidor-2,0.0412,"[0.012, 0.072]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights) [decoded],APTOS,-0.0044,"[-0.011, 0.003]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),FT all runs (equal weights) [decoded],DDR test,0.0491,"[0.041, 0.058]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT all runs (equal weights) [decoded],Messidor-2,0.0347,"[0.011, 0.060]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),FT all runs (equal weights) [decoded],APTOS,-0.0097,"[-0.016, -0.003]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) alone (recalibration only),DDR test,0.0247,"[0.015, 0.035]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) alone (recalibration only),Messidor-2,-0.0102,"[-0.043, 0.023]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) alone (recalibration only),APTOS,-0.0124,"[-0.021, -0.004]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) + frozen LR probes,DDR test,0.0234,"[0.014, 0.033]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) + frozen LR probes,Messidor-2,-0.0389,"[-0.073, -0.006]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) + frozen LR probes,APTOS,-0.0326,"[-0.041, -0.024]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Blend on val: all fine-tuned runs,DDR test,0.0365,"[0.027, 0.046]",True
+FT DINOv2: FT DINOv2_ce (3 seeds),Blend on val: all fine-tuned runs,Messidor-2,-0.0186,"[-0.048, 0.013]",False
+FT DINOv2: FT DINOv2_ce (3 seeds),Blend on val: all fine-tuned runs,APTOS,-0.0233,"[-0.032, -0.015]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (all base models),DDR test,-0.1198,"[-0.134, -0.106]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (all base models),Messidor-2,-0.1659,"[-0.203, -0.129]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (all base models),APTOS,-0.0769,"[-0.087, -0.066]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (LR on embeddings only),DDR test,-0.1086,"[-0.124, -0.095]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (LR on embeddings only),Messidor-2,-0.1638,"[-0.202, -0.125]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (LR on embeddings only),APTOS,-0.0782,"[-0.089, -0.068]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (no classical),DDR test,-0.1191,"[-0.133, -0.105]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (no classical),Messidor-2,-0.1695,"[-0.206, -0.132]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (no classical),APTOS,-0.0718,"[-0.082, -0.061]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (no kNN),DDR test,-0.1129,"[-0.128, -0.099]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (no kNN),Messidor-2,-0.168,"[-0.205, -0.131]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Stack (no kNN),APTOS,-0.0676,"[-0.078, -0.057]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2_ce (3 seeds),DDR test,-0.0408,"[-0.051, -0.031]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2_ce (3 seeds),Messidor-2,-0.0682,"[-0.097, -0.037]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2_ce (3 seeds),APTOS,-0.0066,"[-0.013, -0.000]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT RETFound-DINOv2_ce (3 seeds),DDR test,-0.0608,"[-0.075, -0.047]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT RETFound-DINOv2_ce (3 seeds),Messidor-2,-0.1499,"[-0.190, -0.112]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT RETFound-DINOv2_ce (3 seeds),APTOS,-0.0777,"[-0.089, -0.067]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv3_ce_img336 (1 seeds),DDR test,-0.0056,"[-0.015, 0.003]",False
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv3_ce_img336 (1 seeds),Messidor-2,-0.0653,"[-0.093, -0.038]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv3_ce_img336 (1 seeds),APTOS,-0.0077,"[-0.014, -0.001]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights),DDR test,-0.0389,"[-0.051, -0.027]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights),Messidor-2,-0.0623,"[-0.094, -0.031]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights),APTOS,-0.013,"[-0.020, -0.006]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights),DDR test,0.0041,"[-0.003, 0.011]",False
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights),Messidor-2,-0.0177,"[-0.036, 0.003]",False
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights),APTOS,0.0002,"[-0.005, 0.006]",False
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT all runs (equal weights),DDR test,-0.0082,"[-0.017, 0.001]",False
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT all runs (equal weights),Messidor-2,-0.0063,"[-0.029, 0.017]",False
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT all runs (equal weights),APTOS,-0.0007,"[-0.006, 0.005]",False
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2_ce (3 seeds) [decoded],DDR test,-0.0269,"[-0.037, -0.017]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2_ce (3 seeds) [decoded],Messidor-2,-0.0753,"[-0.105, -0.046]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2_ce (3 seeds) [decoded],APTOS,-0.0196,"[-0.027, -0.013]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT RETFound-DINOv2_ce (3 seeds) [decoded],DDR test,-0.0413,"[-0.055, -0.028]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT RETFound-DINOv2_ce (3 seeds) [decoded],Messidor-2,-0.1642,"[-0.203, -0.128]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT RETFound-DINOv2_ce (3 seeds) [decoded],APTOS,-0.1201,"[-0.132, -0.109]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2_ce_img336 (3 seeds) [decoded],DDR test,0.0153,"[0.010, 0.021]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2_ce_img336 (3 seeds) [decoded],Messidor-2,-0.0255,"[-0.041, -0.009]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2_ce_img336 (3 seeds) [decoded],APTOS,-0.0151,"[-0.021, -0.010]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv3_ce_img336 (1 seeds) [decoded],DDR test,-0.0066,"[-0.015, 0.002]",False
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv3_ce_img336 (1 seeds) [decoded],Messidor-2,-0.0513,"[-0.076, -0.026]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv3_ce_img336 (1 seeds) [decoded],APTOS,-0.014,"[-0.022, -0.007]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights) [decoded],DDR test,-0.0135,"[-0.024, -0.003]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights) [decoded],Messidor-2,-0.0823,"[-0.114, -0.049]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 + RETFound-DINOv2 (equal weights) [decoded],APTOS,-0.0432,"[-0.051, -0.035]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights) [decoded],DDR test,0.0135,"[0.007, 0.020]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights) [decoded],Messidor-2,-0.0271,"[-0.046, -0.008]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT DINOv2 336 + DINOv3 336 (equal weights) [decoded],APTOS,-0.011,"[-0.018, -0.005]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT all runs (equal weights) [decoded],DDR test,0.0083,"[0.000, 0.016]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT all runs (equal weights) [decoded],Messidor-2,-0.0336,"[-0.058, -0.010]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),FT all runs (equal weights) [decoded],APTOS,-0.0163,"[-0.023, -0.010]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) alone (recalibration only),DDR test,-0.0161,"[-0.025, -0.007]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) alone (recalibration only),Messidor-2,-0.0784,"[-0.105, -0.051]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) alone (recalibration only),APTOS,-0.019,"[-0.027, -0.011]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) + frozen LR probes,DDR test,-0.0174,"[-0.027, -0.008]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) + frozen LR probes,Messidor-2,-0.1071,"[-0.136, -0.077]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Blend on val: FT DINOv3_ce_img336 (1 seeds) + frozen LR probes,APTOS,-0.0392,"[-0.048, -0.031]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Blend on val: all fine-tuned runs,DDR test,-0.0043,"[-0.013, 0.004]",False
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Blend on val: all fine-tuned runs,Messidor-2,-0.0869,"[-0.116, -0.059]",True
+FT DINOv2 336: FT DINOv2_ce_img336 (3 seeds),Blend on val: all fine-tuned runs,APTOS,-0.0299,"[-0.038, -0.022]",True
