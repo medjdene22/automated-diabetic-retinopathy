@@ -1,0 +1,211 @@
+group,model,reference,eval_set,metric,d,ci,significant
+processing vs raw cosine,Classical descriptors | centred,Classical descriptors | raw,DDR test,nDCG@10,0.0,"[0.000, 0.000]",False
+processing vs raw cosine,Classical descriptors | centred,Classical descriptors | raw,DDR test,mAP@10,0.0,"[0.000, 0.000]",False
+processing vs raw cosine,Classical descriptors | centred,Classical descriptors | raw,Messidor-2,nDCG@10,0.0,"[0.000, 0.000]",False
+processing vs raw cosine,Classical descriptors | centred,Classical descriptors | raw,Messidor-2,mAP@10,0.0,"[0.000, 0.000]",False
+processing vs raw cosine,Classical descriptors | centred,Classical descriptors | raw,APTOS,nDCG@10,0.0,"[0.000, 0.000]",False
+processing vs raw cosine,Classical descriptors | centred,Classical descriptors | raw,APTOS,mAP@10,0.0,"[0.000, 0.000]",False
+processing vs raw cosine,Classical descriptors | PCA-whitened,Classical descriptors | raw,DDR test,nDCG@10,-0.024242982636140283,"[-0.029, -0.019]",True
+processing vs raw cosine,Classical descriptors | PCA-whitened,Classical descriptors | raw,DDR test,mAP@10,-0.04165340033202894,"[-0.047, -0.036]",True
+processing vs raw cosine,Classical descriptors | PCA-whitened,Classical descriptors | raw,Messidor-2,nDCG@10,-0.012679047734535704,"[-0.021, -0.004]",True
+processing vs raw cosine,Classical descriptors | PCA-whitened,Classical descriptors | raw,Messidor-2,mAP@10,-0.005290246832678024,"[-0.014, 0.004]",False
+processing vs raw cosine,Classical descriptors | PCA-whitened,Classical descriptors | raw,APTOS,nDCG@10,-0.04869389090662388,"[-0.055, -0.043]",True
+processing vs raw cosine,Classical descriptors | PCA-whitened,Classical descriptors | raw,APTOS,mAP@10,-0.05163008330949347,"[-0.058, -0.045]",True
+processing vs raw cosine,Classical descriptors | dataset-centred,Classical descriptors | raw,DDR test,nDCG@10,0.0,"[0.000, 0.000]",False
+processing vs raw cosine,Classical descriptors | dataset-centred,Classical descriptors | raw,DDR test,mAP@10,0.0,"[0.000, 0.000]",False
+processing vs raw cosine,Classical descriptors | dataset-centred,Classical descriptors | raw,Messidor-2,nDCG@10,-0.006566529270944992,"[-0.013, -0.001]",True
+processing vs raw cosine,Classical descriptors | dataset-centred,Classical descriptors | raw,Messidor-2,mAP@10,0.004727705875928354,"[-0.002, 0.011]",False
+processing vs raw cosine,Classical descriptors | dataset-centred,Classical descriptors | raw,APTOS,nDCG@10,0.0009459242656286724,"[-0.004, 0.006]",False
+processing vs raw cosine,Classical descriptors | dataset-centred,Classical descriptors | raw,APTOS,mAP@10,0.009425513424011515,"[0.004, 0.014]",True
+processing vs raw cosine,Classical descriptors | metric head,Classical descriptors | raw,DDR test,nDCG@10,0.008358297831634574,"[0.002, 0.015]",True
+processing vs raw cosine,Classical descriptors | metric head,Classical descriptors | raw,DDR test,mAP@10,-0.021730711405871492,"[-0.028, -0.015]",True
+processing vs raw cosine,Classical descriptors | metric head,Classical descriptors | raw,Messidor-2,nDCG@10,0.012206548121371816,"[0.004, 0.021]",True
+processing vs raw cosine,Classical descriptors | metric head,Classical descriptors | raw,Messidor-2,mAP@10,0.01250916976117664,"[0.003, 0.022]",True
+processing vs raw cosine,Classical descriptors | metric head,Classical descriptors | raw,APTOS,nDCG@10,-0.003425351129178626,"[-0.011, 0.003]",False
+processing vs raw cosine,Classical descriptors | metric head,Classical descriptors | raw,APTOS,mAP@10,-0.017898277461357748,"[-0.025, -0.011]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | centred,Frozen RETFound-DINOv2 | raw,DDR test,nDCG@10,0.004783653437352359,"[0.003, 0.007]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | centred,Frozen RETFound-DINOv2 | raw,DDR test,mAP@10,0.006646380715217428,"[0.004, 0.009]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | centred,Frozen RETFound-DINOv2 | raw,Messidor-2,nDCG@10,0.0022291969249939956,"[-0.003, 0.007]",False
+processing vs raw cosine,Frozen RETFound-DINOv2 | centred,Frozen RETFound-DINOv2 | raw,Messidor-2,mAP@10,0.004613777850589779,"[-0.001, 0.010]",False
+processing vs raw cosine,Frozen RETFound-DINOv2 | centred,Frozen RETFound-DINOv2 | raw,APTOS,nDCG@10,0.015066154005796762,"[0.011, 0.019]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | centred,Frozen RETFound-DINOv2 | raw,APTOS,mAP@10,0.020359656879318268,"[0.016, 0.025]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | PCA-whitened,Frozen RETFound-DINOv2 | raw,DDR test,nDCG@10,0.0005402839896388978,"[-0.003, 0.004]",False
+processing vs raw cosine,Frozen RETFound-DINOv2 | PCA-whitened,Frozen RETFound-DINOv2 | raw,DDR test,mAP@10,-0.0006373557961071297,"[-0.005, 0.003]",False
+processing vs raw cosine,Frozen RETFound-DINOv2 | PCA-whitened,Frozen RETFound-DINOv2 | raw,Messidor-2,nDCG@10,-0.007892720754783221,"[-0.016, 0.000]",False
+processing vs raw cosine,Frozen RETFound-DINOv2 | PCA-whitened,Frozen RETFound-DINOv2 | raw,Messidor-2,mAP@10,-0.013977583005679335,"[-0.023, -0.005]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | PCA-whitened,Frozen RETFound-DINOv2 | raw,APTOS,nDCG@10,0.008935225968275493,"[0.004, 0.014]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | PCA-whitened,Frozen RETFound-DINOv2 | raw,APTOS,mAP@10,0.00916677502969147,"[0.003, 0.016]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | dataset-centred,Frozen RETFound-DINOv2 | raw,DDR test,nDCG@10,0.004783653437352359,"[0.003, 0.007]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | dataset-centred,Frozen RETFound-DINOv2 | raw,DDR test,mAP@10,0.006646380715217428,"[0.004, 0.009]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | dataset-centred,Frozen RETFound-DINOv2 | raw,Messidor-2,nDCG@10,-0.0012946949771902145,"[-0.010, 0.008]",False
+processing vs raw cosine,Frozen RETFound-DINOv2 | dataset-centred,Frozen RETFound-DINOv2 | raw,Messidor-2,mAP@10,0.011418013688655892,"[0.001, 0.022]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | dataset-centred,Frozen RETFound-DINOv2 | raw,APTOS,nDCG@10,0.026827081249437817,"[0.023, 0.031]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | dataset-centred,Frozen RETFound-DINOv2 | raw,APTOS,mAP@10,0.038297822770105676,"[0.033, 0.043]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | metric head,Frozen RETFound-DINOv2 | raw,DDR test,nDCG@10,0.08404024259909794,"[0.076, 0.092]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | metric head,Frozen RETFound-DINOv2 | raw,DDR test,mAP@10,0.11209305280276465,"[0.103, 0.121]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | metric head,Frozen RETFound-DINOv2 | raw,Messidor-2,nDCG@10,0.08247252024054336,"[0.069, 0.096]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | metric head,Frozen RETFound-DINOv2 | raw,Messidor-2,mAP@10,0.12824042977282657,"[0.112, 0.145]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | metric head,Frozen RETFound-DINOv2 | raw,APTOS,nDCG@10,0.1273354951598711,"[0.119, 0.135]",True
+processing vs raw cosine,Frozen RETFound-DINOv2 | metric head,Frozen RETFound-DINOv2 | raw,APTOS,mAP@10,0.19156144616958382,"[0.180, 0.202]",True
+processing vs raw cosine,Frozen DINOv2 | centred,Frozen DINOv2 | raw,DDR test,nDCG@10,0.007125095116240887,"[0.004, 0.012]",True
+processing vs raw cosine,Frozen DINOv2 | centred,Frozen DINOv2 | raw,DDR test,mAP@10,0.004677415256390706,"[0.001, 0.009]",True
+processing vs raw cosine,Frozen DINOv2 | centred,Frozen DINOv2 | raw,Messidor-2,nDCG@10,-0.007810012050535026,"[-0.015, -0.001]",True
+processing vs raw cosine,Frozen DINOv2 | centred,Frozen DINOv2 | raw,Messidor-2,mAP@10,-0.01654545744138634,"[-0.025, -0.009]",True
+processing vs raw cosine,Frozen DINOv2 | centred,Frozen DINOv2 | raw,APTOS,nDCG@10,0.005182782449160556,"[-0.000, 0.010]",False
+processing vs raw cosine,Frozen DINOv2 | centred,Frozen DINOv2 | raw,APTOS,mAP@10,-0.0008642818132168205,"[-0.007, 0.005]",False
+processing vs raw cosine,Frozen DINOv2 | PCA-whitened,Frozen DINOv2 | raw,DDR test,nDCG@10,0.009744985038871074,"[0.004, 0.016]",True
+processing vs raw cosine,Frozen DINOv2 | PCA-whitened,Frozen DINOv2 | raw,DDR test,mAP@10,0.00048593112093645263,"[-0.005, 0.007]",False
+processing vs raw cosine,Frozen DINOv2 | PCA-whitened,Frozen DINOv2 | raw,Messidor-2,nDCG@10,-0.01945556432019849,"[-0.030, -0.010]",True
+processing vs raw cosine,Frozen DINOv2 | PCA-whitened,Frozen DINOv2 | raw,Messidor-2,mAP@10,-0.03405424038881609,"[-0.045, -0.023]",True
+processing vs raw cosine,Frozen DINOv2 | PCA-whitened,Frozen DINOv2 | raw,APTOS,nDCG@10,-0.02625981772545869,"[-0.033, -0.019]",True
+processing vs raw cosine,Frozen DINOv2 | PCA-whitened,Frozen DINOv2 | raw,APTOS,mAP@10,-0.041166690506532114,"[-0.049, -0.032]",True
+processing vs raw cosine,Frozen DINOv2 | dataset-centred,Frozen DINOv2 | raw,DDR test,nDCG@10,0.007125095116240887,"[0.004, 0.012]",True
+processing vs raw cosine,Frozen DINOv2 | dataset-centred,Frozen DINOv2 | raw,DDR test,mAP@10,0.004677415256390706,"[0.001, 0.009]",True
+processing vs raw cosine,Frozen DINOv2 | dataset-centred,Frozen DINOv2 | raw,Messidor-2,nDCG@10,-0.031003815602220815,"[-0.046, -0.017]",True
+processing vs raw cosine,Frozen DINOv2 | dataset-centred,Frozen DINOv2 | raw,Messidor-2,mAP@10,-0.02884490589049076,"[-0.044, -0.015]",True
+processing vs raw cosine,Frozen DINOv2 | dataset-centred,Frozen DINOv2 | raw,APTOS,nDCG@10,0.02634602361694974,"[0.021, 0.032]",True
+processing vs raw cosine,Frozen DINOv2 | dataset-centred,Frozen DINOv2 | raw,APTOS,mAP@10,0.029276893535495393,"[0.023, 0.036]",True
+processing vs raw cosine,Frozen DINOv2 | metric head,Frozen DINOv2 | raw,DDR test,nDCG@10,0.08910721911699668,"[0.081, 0.098]",True
+processing vs raw cosine,Frozen DINOv2 | metric head,Frozen DINOv2 | raw,DDR test,mAP@10,0.11648266376988362,"[0.107, 0.126]",True
+processing vs raw cosine,Frozen DINOv2 | metric head,Frozen DINOv2 | raw,Messidor-2,nDCG@10,0.08369625646367271,"[0.070, 0.096]",True
+processing vs raw cosine,Frozen DINOv2 | metric head,Frozen DINOv2 | raw,Messidor-2,mAP@10,0.11138795598514634,"[0.095, 0.127]",True
+processing vs raw cosine,Frozen DINOv2 | metric head,Frozen DINOv2 | raw,APTOS,nDCG@10,0.1092901460708976,"[0.101, 0.118]",True
+processing vs raw cosine,Frozen DINOv2 | metric head,Frozen DINOv2 | raw,APTOS,mAP@10,0.16392390098220247,"[0.153, 0.176]",True
+processing vs raw cosine,Frozen RETFound-MAE | centred,Frozen RETFound-MAE | raw,DDR test,nDCG@10,-0.009362275020703994,"[-0.015, -0.004]",True
+processing vs raw cosine,Frozen RETFound-MAE | centred,Frozen RETFound-MAE | raw,DDR test,mAP@10,-0.02500239281055717,"[-0.031, -0.019]",True
+processing vs raw cosine,Frozen RETFound-MAE | centred,Frozen RETFound-MAE | raw,Messidor-2,nDCG@10,-0.010188762750927874,"[-0.020, -0.002]",True
+processing vs raw cosine,Frozen RETFound-MAE | centred,Frozen RETFound-MAE | raw,Messidor-2,mAP@10,-0.011382335808941315,"[-0.022, -0.002]",True
+processing vs raw cosine,Frozen RETFound-MAE | centred,Frozen RETFound-MAE | raw,APTOS,nDCG@10,-0.01909231961292665,"[-0.024, -0.014]",True
+processing vs raw cosine,Frozen RETFound-MAE | centred,Frozen RETFound-MAE | raw,APTOS,mAP@10,-0.012079258883600771,"[-0.017, -0.007]",True
+processing vs raw cosine,Frozen RETFound-MAE | PCA-whitened,Frozen RETFound-MAE | raw,DDR test,nDCG@10,0.04308872557096378,"[0.037, 0.050]",True
+processing vs raw cosine,Frozen RETFound-MAE | PCA-whitened,Frozen RETFound-MAE | raw,DDR test,mAP@10,0.05466210550388779,"[0.047, 0.062]",True
+processing vs raw cosine,Frozen RETFound-MAE | PCA-whitened,Frozen RETFound-MAE | raw,Messidor-2,nDCG@10,0.030048485245807232,"[0.017, 0.042]",True
+processing vs raw cosine,Frozen RETFound-MAE | PCA-whitened,Frozen RETFound-MAE | raw,Messidor-2,mAP@10,0.023539778105431775,"[0.010, 0.037]",True
+processing vs raw cosine,Frozen RETFound-MAE | PCA-whitened,Frozen RETFound-MAE | raw,APTOS,nDCG@10,0.012839103519018761,"[0.004, 0.021]",True
+processing vs raw cosine,Frozen RETFound-MAE | PCA-whitened,Frozen RETFound-MAE | raw,APTOS,mAP@10,0.0024551377077319195,"[-0.008, 0.012]",False
+processing vs raw cosine,Frozen RETFound-MAE | dataset-centred,Frozen RETFound-MAE | raw,DDR test,nDCG@10,-0.009362275020703994,"[-0.015, -0.004]",True
+processing vs raw cosine,Frozen RETFound-MAE | dataset-centred,Frozen RETFound-MAE | raw,DDR test,mAP@10,-0.02500239281055717,"[-0.031, -0.019]",True
+processing vs raw cosine,Frozen RETFound-MAE | dataset-centred,Frozen RETFound-MAE | raw,Messidor-2,nDCG@10,-0.03629009827825011,"[-0.054, -0.019]",True
+processing vs raw cosine,Frozen RETFound-MAE | dataset-centred,Frozen RETFound-MAE | raw,Messidor-2,mAP@10,-0.03354492045289064,"[-0.052, -0.016]",True
+processing vs raw cosine,Frozen RETFound-MAE | dataset-centred,Frozen RETFound-MAE | raw,APTOS,nDCG@10,-0.06562787858880939,"[-0.073, -0.058]",True
+processing vs raw cosine,Frozen RETFound-MAE | dataset-centred,Frozen RETFound-MAE | raw,APTOS,mAP@10,-0.06788534975249885,"[-0.075, -0.061]",True
+processing vs raw cosine,Frozen RETFound-MAE | metric head,Frozen RETFound-MAE | raw,DDR test,nDCG@10,0.10213036819047208,"[0.093, 0.112]",True
+processing vs raw cosine,Frozen RETFound-MAE | metric head,Frozen RETFound-MAE | raw,DDR test,mAP@10,0.1067115159831275,"[0.096, 0.117]",True
+processing vs raw cosine,Frozen RETFound-MAE | metric head,Frozen RETFound-MAE | raw,Messidor-2,nDCG@10,0.053900432559794036,"[0.034, 0.071]",True
+processing vs raw cosine,Frozen RETFound-MAE | metric head,Frozen RETFound-MAE | raw,Messidor-2,mAP@10,0.03439076834862385,"[0.013, 0.052]",True
+processing vs raw cosine,Frozen RETFound-MAE | metric head,Frozen RETFound-MAE | raw,APTOS,nDCG@10,0.11536065645912787,"[0.105, 0.126]",True
+processing vs raw cosine,Frozen RETFound-MAE | metric head,Frozen RETFound-MAE | raw,APTOS,mAP@10,0.1269007199639368,"[0.115, 0.139]",True
+processing vs raw cosine,Frozen DINOv3 | centred,Frozen DINOv3 | raw,DDR test,nDCG@10,0.007616306227479697,"[0.004, 0.011]",True
+processing vs raw cosine,Frozen DINOv3 | centred,Frozen DINOv3 | raw,DDR test,mAP@10,0.005894551168030361,"[0.002, 0.010]",True
+processing vs raw cosine,Frozen DINOv3 | centred,Frozen DINOv3 | raw,Messidor-2,nDCG@10,-0.01600515357814793,"[-0.024, -0.009]",True
+processing vs raw cosine,Frozen DINOv3 | centred,Frozen DINOv3 | raw,Messidor-2,mAP@10,-0.030350316732197465,"[-0.040, -0.022]",True
+processing vs raw cosine,Frozen DINOv3 | centred,Frozen DINOv3 | raw,APTOS,nDCG@10,-0.024074145454312173,"[-0.030, -0.019]",True
+processing vs raw cosine,Frozen DINOv3 | centred,Frozen DINOv3 | raw,APTOS,mAP@10,-0.03468721012890866,"[-0.041, -0.028]",True
+processing vs raw cosine,Frozen DINOv3 | PCA-whitened,Frozen DINOv3 | raw,DDR test,nDCG@10,-0.0014370993161648706,"[-0.007, 0.004]",False
+processing vs raw cosine,Frozen DINOv3 | PCA-whitened,Frozen DINOv3 | raw,DDR test,mAP@10,-0.017401757127610912,"[-0.023, -0.012]",True
+processing vs raw cosine,Frozen DINOv3 | PCA-whitened,Frozen DINOv3 | raw,Messidor-2,nDCG@10,-0.013206908201336347,"[-0.023, -0.004]",True
+processing vs raw cosine,Frozen DINOv3 | PCA-whitened,Frozen DINOv3 | raw,Messidor-2,mAP@10,-0.020448954237658364,"[-0.033, -0.009]",True
+processing vs raw cosine,Frozen DINOv3 | PCA-whitened,Frozen DINOv3 | raw,APTOS,nDCG@10,-0.02475481623639761,"[-0.031, -0.018]",True
+processing vs raw cosine,Frozen DINOv3 | PCA-whitened,Frozen DINOv3 | raw,APTOS,mAP@10,-0.04098908350888143,"[-0.050, -0.032]",True
+processing vs raw cosine,Frozen DINOv3 | dataset-centred,Frozen DINOv3 | raw,DDR test,nDCG@10,0.007616306227479697,"[0.004, 0.011]",True
+processing vs raw cosine,Frozen DINOv3 | dataset-centred,Frozen DINOv3 | raw,DDR test,mAP@10,0.005894551168030361,"[0.002, 0.010]",True
+processing vs raw cosine,Frozen DINOv3 | dataset-centred,Frozen DINOv3 | raw,Messidor-2,nDCG@10,-0.03758908945999174,"[-0.053, -0.024]",True
+processing vs raw cosine,Frozen DINOv3 | dataset-centred,Frozen DINOv3 | raw,Messidor-2,mAP@10,-0.03919308377020533,"[-0.055, -0.024]",True
+processing vs raw cosine,Frozen DINOv3 | dataset-centred,Frozen DINOv3 | raw,APTOS,nDCG@10,0.008460748864302788,"[0.003, 0.015]",True
+processing vs raw cosine,Frozen DINOv3 | dataset-centred,Frozen DINOv3 | raw,APTOS,mAP@10,0.008689760994512496,"[0.002, 0.016]",True
+processing vs raw cosine,Frozen DINOv3 | metric head,Frozen DINOv3 | raw,DDR test,nDCG@10,0.08347486517990138,"[0.075, 0.092]",True
+processing vs raw cosine,Frozen DINOv3 | metric head,Frozen DINOv3 | raw,DDR test,mAP@10,0.09774496662770409,"[0.088, 0.107]",True
+processing vs raw cosine,Frozen DINOv3 | metric head,Frozen DINOv3 | raw,Messidor-2,nDCG@10,0.054982253394212616,"[0.042, 0.068]",True
+processing vs raw cosine,Frozen DINOv3 | metric head,Frozen DINOv3 | raw,Messidor-2,mAP@10,0.08923074122615408,"[0.074, 0.105]",True
+processing vs raw cosine,Frozen DINOv3 | metric head,Frozen DINOv3 | raw,APTOS,nDCG@10,0.08239048519802114,"[0.074, 0.091]",True
+processing vs raw cosine,Frozen DINOv3 | metric head,Frozen DINOv3 | raw,APTOS,mAP@10,0.12605698378022245,"[0.116, 0.138]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | centred,Fine-tuned DINOv2 336 px | raw,DDR test,nDCG@10,-0.0022764973599094123,"[-0.004, -0.001]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | centred,Fine-tuned DINOv2 336 px | raw,DDR test,mAP@10,-0.005492029611560027,"[-0.008, -0.003]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | centred,Fine-tuned DINOv2 336 px | raw,Messidor-2,nDCG@10,0.00404529659055269,"[0.001, 0.007]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | centred,Fine-tuned DINOv2 336 px | raw,Messidor-2,mAP@10,0.005993929299548563,"[0.001, 0.011]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | centred,Fine-tuned DINOv2 336 px | raw,APTOS,nDCG@10,0.0009875208336915225,"[-0.000, 0.002]",False
+processing vs raw cosine,Fine-tuned DINOv2 336 px | centred,Fine-tuned DINOv2 336 px | raw,APTOS,mAP@10,0.0016396842734909365,"[-0.000, 0.004]",False
+processing vs raw cosine,Fine-tuned DINOv2 336 px | PCA-whitened,Fine-tuned DINOv2 336 px | raw,DDR test,nDCG@10,-0.0038335413405885537,"[-0.006, -0.001]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | PCA-whitened,Fine-tuned DINOv2 336 px | raw,DDR test,mAP@10,-0.010259990513459032,"[-0.014, -0.006]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | PCA-whitened,Fine-tuned DINOv2 336 px | raw,Messidor-2,nDCG@10,-0.008528853636732597,"[-0.013, -0.003]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | PCA-whitened,Fine-tuned DINOv2 336 px | raw,Messidor-2,mAP@10,-0.0160532255715742,"[-0.024, -0.008]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | PCA-whitened,Fine-tuned DINOv2 336 px | raw,APTOS,nDCG@10,-0.0009991954362781395,"[-0.003, 0.001]",False
+processing vs raw cosine,Fine-tuned DINOv2 336 px | PCA-whitened,Fine-tuned DINOv2 336 px | raw,APTOS,mAP@10,-0.007073602333706101,"[-0.011, -0.003]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | dataset-centred,Fine-tuned DINOv2 336 px | raw,DDR test,nDCG@10,-0.0022764973599094123,"[-0.004, -0.001]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | dataset-centred,Fine-tuned DINOv2 336 px | raw,DDR test,mAP@10,-0.005492029611560027,"[-0.008, -0.003]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | dataset-centred,Fine-tuned DINOv2 336 px | raw,Messidor-2,nDCG@10,-0.001130170156167488,"[-0.007, 0.004]",False
+processing vs raw cosine,Fine-tuned DINOv2 336 px | dataset-centred,Fine-tuned DINOv2 336 px | raw,Messidor-2,mAP@10,0.025429795580311634,"[0.016, 0.035]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | dataset-centred,Fine-tuned DINOv2 336 px | raw,APTOS,nDCG@10,0.007127041012123362,"[0.005, 0.009]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | dataset-centred,Fine-tuned DINOv2 336 px | raw,APTOS,mAP@10,0.008797679730912939,"[0.005, 0.012]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,DDR test,nDCG@10,0.0007978831579873538,"[-0.001, 0.003]",False
+processing vs raw cosine,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,DDR test,mAP@10,0.0023027731192085507,"[-0.001, 0.006]",False
+processing vs raw cosine,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,Messidor-2,nDCG@10,0.003442097811445852,"[-0.000, 0.007]",False
+processing vs raw cosine,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,Messidor-2,mAP@10,0.0040913290010193655,"[-0.002, 0.010]",False
+processing vs raw cosine,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,APTOS,nDCG@10,0.002106543615121815,"[0.000, 0.004]",True
+processing vs raw cosine,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,APTOS,mAP@10,0.0039017949251428223,"[0.001, 0.007]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Classical descriptors | raw,Frozen RETFound-DINOv2 | raw,DDR test,nDCG@10,-0.05868767318274677,"[-0.066, -0.051]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Classical descriptors | raw,Frozen RETFound-DINOv2 | raw,DDR test,mAP@10,-0.062320105114262,"[-0.070, -0.055]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Classical descriptors | raw,Frozen RETFound-DINOv2 | raw,Messidor-2,nDCG@10,-0.04706098130228607,"[-0.060, -0.032]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Classical descriptors | raw,Frozen RETFound-DINOv2 | raw,Messidor-2,mAP@10,-0.0589624745158002,"[-0.073, -0.043]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Classical descriptors | raw,Frozen RETFound-DINOv2 | raw,APTOS,nDCG@10,-0.06866583124767237,"[-0.078, -0.059]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Classical descriptors | raw,Frozen RETFound-DINOv2 | raw,APTOS,mAP@10,-0.07313403205811725,"[-0.083, -0.063]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv2 | raw,Frozen RETFound-DINOv2 | raw,DDR test,nDCG@10,-0.018234160018269018,"[-0.025, -0.011]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv2 | raw,Frozen RETFound-DINOv2 | raw,DDR test,mAP@10,-0.016979627229760628,"[-0.024, -0.010]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv2 | raw,Frozen RETFound-DINOv2 | raw,Messidor-2,nDCG@10,0.011253651718227555,"[-0.002, 0.026]",False
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv2 | raw,Frozen RETFound-DINOv2 | raw,Messidor-2,mAP@10,0.020601654652686766,"[0.005, 0.037]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv2 | raw,Frozen RETFound-DINOv2 | raw,APTOS,nDCG@10,0.01827586348324464,"[0.010, 0.027]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv2 | raw,Frozen RETFound-DINOv2 | raw,APTOS,mAP@10,0.02357631574384715,"[0.014, 0.033]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen RETFound-MAE | raw,Frozen RETFound-DINOv2 | raw,DDR test,nDCG@10,-0.07749508957763718,"[-0.086, -0.069]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen RETFound-MAE | raw,Frozen RETFound-DINOv2 | raw,DDR test,mAP@10,-0.08651827006149312,"[-0.095, -0.078]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen RETFound-MAE | raw,Frozen RETFound-DINOv2 | raw,Messidor-2,nDCG@10,-0.07154153603323912,"[-0.086, -0.056]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen RETFound-MAE | raw,Frozen RETFound-DINOv2 | raw,Messidor-2,mAP@10,-0.058586081986311336,"[-0.074, -0.042]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen RETFound-MAE | raw,Frozen RETFound-DINOv2 | raw,APTOS,nDCG@10,-0.10892260900680563,"[-0.118, -0.100]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen RETFound-MAE | raw,Frozen RETFound-DINOv2 | raw,APTOS,mAP@10,-0.09153676107253386,"[-0.102, -0.080]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv3 | raw,Frozen RETFound-DINOv2 | raw,DDR test,nDCG@10,-0.016790477688776353,"[-0.023, -0.010]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv3 | raw,Frozen RETFound-DINOv2 | raw,DDR test,mAP@10,-0.012356134912164795,"[-0.020, -0.006]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv3 | raw,Frozen RETFound-DINOv2 | raw,Messidor-2,nDCG@10,0.02046860404823342,"[0.007, 0.035]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv3 | raw,Frozen RETFound-DINOv2 | raw,Messidor-2,mAP@10,0.033194330675695355,"[0.017, 0.050]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv3 | raw,Frozen RETFound-DINOv2 | raw,APTOS,nDCG@10,0.04275280536284659,"[0.034, 0.051]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Frozen DINOv3 | raw,Frozen RETFound-DINOv2 | raw,APTOS,mAP@10,0.05415380397562265,"[0.045, 0.064]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Fine-tuned DINOv2 336 px | raw,Frozen RETFound-DINOv2 | raw,DDR test,nDCG@10,0.23094818030475422,"[0.220, 0.241]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Fine-tuned DINOv2 336 px | raw,Frozen RETFound-DINOv2 | raw,DDR test,mAP@10,0.28009588182480394,"[0.267, 0.292]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Fine-tuned DINOv2 336 px | raw,Frozen RETFound-DINOv2 | raw,Messidor-2,nDCG@10,0.2052523778874236,"[0.191, 0.220]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Fine-tuned DINOv2 336 px | raw,Frozen RETFound-DINOv2 | raw,Messidor-2,mAP@10,0.26277657182903746,"[0.243, 0.283]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Fine-tuned DINOv2 336 px | raw,Frozen RETFound-DINOv2 | raw,APTOS,nDCG@10,0.22586218126852156,"[0.217, 0.235]",True
+representation vs Frozen RETFound-DINOv2 (raw cosine),Fine-tuned DINOv2 336 px | raw,Frozen RETFound-DINOv2 | raw,APTOS,mAP@10,0.3255230899933248,"[0.314, 0.338]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Classical descriptors | raw,DDR test,nDCG@10,0.2904337366454884,"[0.279, 0.301]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Classical descriptors | raw,DDR test,mAP@10,0.34471876005827445,"[0.331, 0.357]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Classical descriptors | raw,Messidor-2,nDCG@10,0.25575545700115554,"[0.240, 0.271]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Classical descriptors | raw,Messidor-2,mAP@10,0.325830375345857,"[0.306, 0.346]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Classical descriptors | raw,APTOS,nDCG@10,0.29663455613131573,"[0.288, 0.305]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Classical descriptors | raw,APTOS,mAP@10,0.40255891697658486,"[0.391, 0.414]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-DINOv2 | raw,DDR test,nDCG@10,0.23174606346274157,"[0.221, 0.242]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-DINOv2 | raw,DDR test,mAP@10,0.2823986549440125,"[0.269, 0.294]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-DINOv2 | raw,Messidor-2,nDCG@10,0.20869447569886945,"[0.194, 0.224]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-DINOv2 | raw,Messidor-2,mAP@10,0.26686790083005685,"[0.247, 0.288]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-DINOv2 | raw,APTOS,nDCG@10,0.22796872488364336,"[0.219, 0.237]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-DINOv2 | raw,APTOS,mAP@10,0.3294248849184677,"[0.318, 0.341]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv2 | raw,DDR test,nDCG@10,0.2499802234810106,"[0.239, 0.260]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv2 | raw,DDR test,mAP@10,0.2993782821737731,"[0.288, 0.311]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv2 | raw,Messidor-2,nDCG@10,0.1974408239806419,"[0.181, 0.216]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv2 | raw,Messidor-2,mAP@10,0.24626624617737003,"[0.226, 0.270]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv2 | raw,APTOS,nDCG@10,0.20969286140039878,"[0.201, 0.219]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv2 | raw,APTOS,mAP@10,0.30584856917462044,"[0.294, 0.318]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-MAE | raw,DDR test,nDCG@10,0.3092411530403787,"[0.297, 0.321]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-MAE | raw,DDR test,mAP@10,0.3689169250055056,"[0.355, 0.381]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-MAE | raw,Messidor-2,nDCG@10,0.2802360117321086,"[0.263, 0.297]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-MAE | raw,Messidor-2,mAP@10,0.32545398281636817,"[0.304, 0.346]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-MAE | raw,APTOS,nDCG@10,0.336891333890449,"[0.328, 0.347]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen RETFound-MAE | raw,APTOS,mAP@10,0.4209616459910016,"[0.408, 0.433]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv3 | raw,DDR test,nDCG@10,0.24853654115151788,"[0.237, 0.259]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv3 | raw,DDR test,mAP@10,0.29475478985617726,"[0.282, 0.307]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv3 | raw,Messidor-2,nDCG@10,0.18822587165063603,"[0.171, 0.205]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv3 | raw,Messidor-2,mAP@10,0.23367357015436147,"[0.213, 0.255]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv3 | raw,APTOS,nDCG@10,0.1852159195207968,"[0.177, 0.194]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Frozen DINOv3 | raw,APTOS,mAP@10,0.275271080942845,"[0.264, 0.287]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,DDR test,nDCG@10,0.0007978831579873538,"[-0.001, 0.003]",False
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,DDR test,mAP@10,0.0023027731192085507,"[-0.001, 0.006]",False
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,Messidor-2,nDCG@10,0.003442097811445852,"[-0.000, 0.007]",False
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,Messidor-2,mAP@10,0.0040913290010193655,"[-0.002, 0.010]",False
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,APTOS,nDCG@10,0.002106543615121815,"[0.000, 0.004]",True
+best configuration vs each raw representation,Fine-tuned DINOv2 336 px | metric head,Fine-tuned DINOv2 336 px | raw,APTOS,mAP@10,0.0039017949251428223,"[0.001, 0.007]",True

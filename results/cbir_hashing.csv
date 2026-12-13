@@ -1,0 +1,13 @@
+representation,processing,bits,bytes_per_image,eval_set,mAP@10,nDCG@10
+Fine-tuned DINOv2 336 px,metric head,32,4,DDR test,0.7706,0.865
+Fine-tuned DINOv2 336 px,metric head,32,4,Messidor-2,0.6181,0.7988
+Fine-tuned DINOv2 336 px,metric head,32,4,APTOS,0.6898,0.8224
+Fine-tuned DINOv2 336 px,metric head,64,8,DDR test,0.7853,0.8741
+Fine-tuned DINOv2 336 px,metric head,64,8,Messidor-2,0.6171,0.8012
+Fine-tuned DINOv2 336 px,metric head,64,8,APTOS,0.6904,0.8257
+Fine-tuned DINOv2 336 px,metric head,128,16,DDR test,0.7926,0.877
+Fine-tuned DINOv2 336 px,metric head,128,16,Messidor-2,0.6206,0.804
+Fine-tuned DINOv2 336 px,metric head,128,16,APTOS,0.6991,0.8282
+Fine-tuned DINOv2 336 px,metric head,float32,512,DDR test,0.8074,0.8849
+Fine-tuned DINOv2 336 px,metric head,float32,512,Messidor-2,0.6271,0.8087
+Fine-tuned DINOv2 336 px,metric head,float32,512,APTOS,0.7179,0.8367

@@ -1,0 +1,25 @@
+# Stage 06 - Family 3 CBIR (src/cbir/cbir.py, FAISS exact cosine search)
+database:
+  images: DDR train (6260) for evaluation; train+val (8763) index saved for the demo
+  exclude: DDR test images that duplicate a train image (11 dropped for CBIR queries)
+representations: [classical, RETFound-DINOv2, DINOv2, RETFound-MAE, DINOv3, fine-tuned DINOv2@336px]
+processing: [raw_cosine, centred, pca_whitening_128, per_dataset_centring, metric_head]
+metric_head:
+  arch: MLP(input -> 512 GELU dropout0.1 -> 128)
+  loss: batch-hard triplet, margin 0.15 per grade step
+  epochs: 30
+  iters_per_epoch: 60
+  lr: 0.001
+  weight_decay: 0.01
+  seeds: [0, 1, 2]
+selected_config:
+  representation: fine-tuned DINOv2@336px features + metric head
+  chosen_on: DDR val only
+  mAP_at_10: {DDR_test: 0.812, Messidor2: 0.635, APTOS: 0.715}
+knn_vote:            # retrieval-as-classification, demo setting (app/demo_config.json)
+  k: 20
+  tau: 0.02
+  alpha: 0.0
+hashing: {bits: [32, 64, 128, 256], method: ITQ}   # 128 bits loses only ~0.008 nDCG@10
+metrics: [P@k same-grade, P@k referable, mAP@10, nDCG@10 (gains 2/1/0), mean grade error]
+output: results/cbir_main.csv, results/cbir_knn_classification.csv, app/index/
