@@ -1,0 +1,11 @@
+# Final model (stage 07, src/eval/final_analysis.py) - see config for the run itself:
+# configs/finetune_DINOv2_ce_img336.yaml
+model: fine-tuned DINOv2 ViT-L @336px, mean of 3 seeds' probabilities, hflip TTA
+temperature: fitted per seed on DDR val (see results/finetune/DINOv2_ce_img336/seed_*/done.json)
+referable_threshold: 0.342031088968118   # Youden index on DDR val
+results:
+  DDR_val:   {n: 2503, qwk: 0.930, auroc_referable: 0.996}
+  DDR_test:  {n: 3759, qwk: 0.902, auroc_referable: 0.980}
+  Messidor2: {n: 1744, qwk: 0.766, auroc_referable: 0.956}
+  APTOS:     {n: 3662, qwk: 0.867, auroc_referable: 0.955}
+output: results/final_model_metrics.csv, results/master_table.csv, results/final_summary.md

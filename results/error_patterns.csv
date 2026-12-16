@@ -1,0 +1,9 @@
+set,pattern,n_errors,share_of_set
+DDR test,under-graded by 2 or more grades,156,0.0415
+DDR test,over-graded by 2 or more grades,38,0.0101
+DDR test,grade 1 missed (predicted 0),70,0.0186
+DDR test,grade 0 called 1,14,0.0037
+DDR test,"referable missed (true >= 2, predicted <= 1)",257,0.0684
+Messidor-2,"referable missed (true >= 2, predicted <= 1)",77,0.0442
+Messidor-2,"false referable (true <= 1, predicted >= 2)",104,0.0596
+Messidor-2,under-graded by 2 or more grades,35,0.0201

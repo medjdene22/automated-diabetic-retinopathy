@@ -1,0 +1,11 @@
+measure,model,random point in disc,image centre
+pointing-game hit (exact),"0.116 [0.079, 0.149]",0.010,0.009
+hit with 16 px tolerance,"0.381 [0.329, 0.430]",0.136,0.140
+lift of the map's mass on lesions (1 = uniform),"1.165 [1.054, 1.280]",1.000,
+"hit on MA lesions (images that have MA, n=270)","0.000 [0.000, 0.000]",,
+"hit on HE lesions (images that have HE, n=249)","0.092 [0.056, 0.129]",,
+"hit on EX lesions (images that have EX, n=184)","0.027 [0.005, 0.054]",,
+"hit on SE lesions (images that have SE, n=186)","0.054 [0.022, 0.086]",,
+"hit, true grade 1 (n=55)","0.036 [0.000, 0.091] (tol 16)",0.019,
+"hit, true grade 2 (n=226)","0.407 [0.345, 0.469] (tol 16)",0.121,
+"hit, true grades 3-4 (n=47)","0.660 [0.531, 0.787] (tol 16)",0.346,

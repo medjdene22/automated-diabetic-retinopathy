@@ -1,0 +1,4 @@
+target_set,grade_mix,qwk_on_target,qwk_ddr_test_reweighted_to_target_mix,qwk_ddr_test,drop_total,drop_from_grade_mix
+DDR val,"[0.501, 0.05, 0.358, 0.019, 0.073]",0.9299,0.9016,0.9018,-0.0281,0.0001
+Messidor-2,"[0.583, 0.155, 0.199, 0.043, 0.02]",0.7657,0.8817,0.9018,0.136,0.0201
+APTOS,"[0.493, 0.101, 0.273, 0.053, 0.081]",0.8671,0.9092,0.9018,0.0347,-0.0074

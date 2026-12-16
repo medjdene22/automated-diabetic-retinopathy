@@ -1,0 +1,19 @@
+{
+ "seed_dirs": [
+  "/kaggle/input/models/marionettist/04-retfound-dinov2/pytorch/default/4/finetune/DINOv2_ce_img336/seed_1",
+  "/kaggle/input/models/marionettist/04-retfound-dinov2/pytorch/default/4/finetune/DINOv2_ce_img336/seed_0",
+  "/kaggle/input/models/marionettist/04-retfound-dinov2/pytorch/default/4/finetune/DINOv2_ce_img336/seed_2"
+ ],
+ "ref_thr": 0.342031088968118,
+ "img_size": 336,
+ "debug": false,
+ "db_root": "/kaggle/input/notebooks/marionettist/01-data-pipeline",
+ "index_dir": "/kaggle/working/demo/index",
+ "knn_vote": {
+  "k": 20,
+  "tau": 0.02,
+  "alpha": 0.0
+ },
+ "use_head": true,
+ "run": "DINOv2_ce_img336"
+}
