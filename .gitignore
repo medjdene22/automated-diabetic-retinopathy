@@ -8,6 +8,7 @@ data/cache512/
 **/cache512/
 *.jpg
 *.jpeg
+!assets/external/*.jpg
 
 # Kaggle run archives and snapshots (versioned notebook outputs, embeddings, logs)
 notebooks/archive/
