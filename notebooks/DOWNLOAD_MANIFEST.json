@@ -1,0 +1,636 @@
+{
+  "02-classical-baseline": {
+    "versions": [
+      {
+        "version": 1,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 2,
+        "status": "COMPLETE",
+        "n_files": 9,
+        "total_bytes": 8013
+      },
+      {
+        "version": 3,
+        "status": "COMPLETE",
+        "n_files": 9,
+        "total_bytes": 8013
+      }
+    ],
+    "complete_versions": {
+      "2": {
+        "expected_n_files": 9,
+        "expected_bytes": 8013,
+        "source": "/home/imad/Desktop/pr-project/notebook/02-classical-baseline/v2/02-classical-baseline.ipynb",
+        "n_files": 9,
+        "bytes_on_disk": 23630725,
+        "errors": [],
+        "log_file": "/home/imad/Desktop/pr-project/notebook/02-classical-baseline/v2/02-classical-baseline.log",
+        "actual_n_files_on_disk": 9,
+        "actual_bytes_on_disk": 23630725,
+        "list_files_n_files": 9,
+        "n_skipped_large": 0,
+        "skipped_large_over_100mb": []
+      },
+      "3": {
+        "expected_n_files": 9,
+        "expected_bytes": 8013,
+        "source": "/home/imad/Desktop/pr-project/notebook/02-classical-baseline/v3/02-classical-baseline.ipynb",
+        "n_files": 9,
+        "bytes_on_disk": 23630725,
+        "errors": [],
+        "log_file": "/home/imad/Desktop/pr-project/notebook/02-classical-baseline/v3/02-classical-baseline.log",
+        "actual_n_files_on_disk": 9,
+        "actual_bytes_on_disk": 23630725,
+        "list_files_n_files": 9,
+        "n_skipped_large": 0,
+        "skipped_large_over_100mb": []
+      }
+    },
+    "latest_source": "/home/imad/Desktop/pr-project/notebook/02-classical-baseline.ipynb"
+  },
+  "03-embeddings-linear-probe": {
+    "versions": [
+      {
+        "version": 1,
+        "status": "ERROR"
+      },
+      {
+        "version": 2,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 3,
+        "status": "COMPLETE",
+        "n_files": 14,
+        "total_bytes": 12346
+      },
+      {
+        "version": 4,
+        "status": "COMPLETE",
+        "n_files": 14,
+        "total_bytes": 12346
+      },
+      {
+        "version": 5,
+        "status": "COMPLETE",
+        "n_files": 16,
+        "total_bytes": 14079
+      }
+    ],
+    "complete_versions": {
+      "3": {
+        "list_files_n_files": 14,
+        "list_files_total_bytes_UNRELIABLE": 12346,
+        "source": "/home/imad/Desktop/pr-project/notebook/03-embeddings-linear-probe/v3/03-embeddings-linear-probe.ipynb",
+        "n_files": 14,
+        "bytes_on_disk": 206061274,
+        "errors": [],
+        "log_file": "/home/imad/Desktop/pr-project/notebook/03-embeddings-linear-probe/v3/03-embeddings-linear-probe.log",
+        "actual_n_files_on_disk": 14,
+        "actual_bytes_on_disk": 206061274
+      },
+      "4": {
+        "list_files_n_files": 14,
+        "list_files_total_bytes_UNRELIABLE": 12346,
+        "source": "/home/imad/Desktop/pr-project/notebook/03-embeddings-linear-probe/v4/03-embeddings-linear-probe.ipynb",
+        "n_files": 14,
+        "bytes_on_disk": 206061274,
+        "errors": [],
+        "log_file": "/home/imad/Desktop/pr-project/notebook/03-embeddings-linear-probe/v4/03-embeddings-linear-probe.log",
+        "actual_n_files_on_disk": 14,
+        "actual_bytes_on_disk": 206061274
+      },
+      "5": {
+        "list_files_n_files": 16,
+        "list_files_total_bytes_UNRELIABLE": 14079,
+        "source": "/home/imad/Desktop/pr-project/notebook/03-embeddings-linear-probe/v5/03-embeddings-linear-probe.ipynb",
+        "n_files": 16,
+        "bytes_on_disk": 274787177,
+        "errors": [],
+        "log_file": "/home/imad/Desktop/pr-project/notebook/03-embeddings-linear-probe/v5/03-embeddings-linear-probe.log",
+        "actual_n_files_on_disk": 16,
+        "actual_bytes_on_disk": 274787177
+      }
+    },
+    "latest_source": "/home/imad/Desktop/pr-project/notebook/03-embeddings-linear-probe.ipynb"
+  },
+  "04-finetune": {
+    "versions": [
+      {
+        "version": 1,
+        "status": "ERROR"
+      },
+      {
+        "version": 2,
+        "status": "COMPLETE",
+        "n_files": 19,
+        "total_bytes": 16656
+      },
+      {
+        "version": 3,
+        "status": "COMPLETE",
+        "n_files": 19,
+        "total_bytes": 16998
+      },
+      {
+        "version": 4,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 5,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 6,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 7,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 8,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 9,
+        "status": "COMPLETE",
+        "n_files": 8,
+        "total_bytes": 7040
+      },
+      {
+        "version": 10,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 11,
+        "status": "COMPLETE",
+        "n_files": 8,
+        "total_bytes": 7248
+      },
+      {
+        "version": 12,
+        "status": "COMPLETE",
+        "n_files": 14,
+        "total_bytes": 12487
+      },
+      {
+        "version": 13,
+        "status": "COMPLETE",
+        "n_files": 19,
+        "total_bytes": 16922
+      },
+      {
+        "version": 14,
+        "status": "COMPLETE",
+        "n_files": 8,
+        "total_bytes": 7136
+      }
+    ],
+    "complete_versions": {
+      "2": {
+        "list_files_n_files": 19,
+        "list_files_total_bytes_UNRELIABLE": 16656,
+        "source": "/home/imad/Desktop/pr-project/notebook/04-finetune/v2/04-finetune.ipynb",
+        "n_files": 19,
+        "bytes_on_disk": 2025073,
+        "errors": [],
+        "skipped_large_over_100mb": [
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v2/output/finetune/DINOv2_ce/seed_2/best_fp16.pt",
+            "size_bytes": 606572747
+          },
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v2/output/finetune/DINOv2_ce/seed_0/best_fp16.pt",
+            "size_bytes": 606572747
+          },
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v2/output/finetune/DINOv2_ce/seed_1/best_fp16.pt",
+            "size_bytes": 606572747
+          }
+        ],
+        "n_skipped_large": 3,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v2/04-finetune.log",
+        "actual_n_files_on_disk": 16,
+        "actual_bytes_on_disk": 2025073
+      },
+      "3": {
+        "list_files_n_files": 19,
+        "list_files_total_bytes_UNRELIABLE": 16998,
+        "source": "/home/imad/Desktop/pr-project/notebook/04-finetune/v3/04-finetune.ipynb",
+        "n_files": 19,
+        "bytes_on_disk": 2024993,
+        "errors": [],
+        "skipped_large_over_100mb": [
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v3/output/finetune/RETFound-DINOv2_ce/seed_1/best_fp16.pt",
+            "size_bytes": 606572747
+          },
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v3/output/finetune/RETFound-DINOv2_ce/seed_0/best_fp16.pt",
+            "size_bytes": 606572747
+          },
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v3/output/finetune/RETFound-DINOv2_ce/seed_2/best_fp16.pt",
+            "size_bytes": 606572747
+          }
+        ],
+        "n_skipped_large": 3,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v3/04-finetune.log",
+        "actual_n_files_on_disk": 16,
+        "actual_bytes_on_disk": 2024993
+      },
+      "9": {
+        "list_files_n_files": 8,
+        "list_files_total_bytes_UNRELIABLE": 7040,
+        "source": "/home/imad/Desktop/pr-project/notebook/04-finetune/v9/04-finetune.ipynb",
+        "n_files": 8,
+        "bytes_on_disk": 528151,
+        "errors": [],
+        "skipped_large_over_100mb": [
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v9/output/finetune/DINOv2_mse/seed_0/best_fp16.pt",
+            "size_bytes": 606564555
+          }
+        ],
+        "n_skipped_large": 1,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v9/04-finetune.log",
+        "actual_n_files_on_disk": 7,
+        "actual_bytes_on_disk": 528151
+      },
+      "11": {
+        "list_files_n_files": 8,
+        "list_files_total_bytes_UNRELIABLE": 7248,
+        "source": "/home/imad/Desktop/pr-project/notebook/04-finetune/v11/04-finetune.ipynb",
+        "n_files": 8,
+        "bytes_on_disk": 700391,
+        "errors": [],
+        "skipped_large_over_100mb": [
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v11/output/finetune/DINOv2_ce_ema_augstrong/seed_0/best_fp16.pt",
+            "size_bytes": 606572747
+          }
+        ],
+        "n_skipped_large": 1,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v11/04-finetune.log",
+        "actual_n_files_on_disk": 7,
+        "actual_bytes_on_disk": 700391
+      },
+      "12": {
+        "list_files_n_files": 14,
+        "list_files_total_bytes_UNRELIABLE": 12487,
+        "source": "/home/imad/Desktop/pr-project/notebook/04-finetune/v12/04-finetune.ipynb",
+        "n_files": 14,
+        "bytes_on_disk": 1367399,
+        "errors": [],
+        "skipped_large_over_100mb": [
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v12/output/finetune/DINOv2_ce_img336/seed_1/best_fp16.pt",
+            "size_bytes": 607228107
+          },
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v12/output/finetune/DINOv2_ce_img336/seed_0/best_fp16.pt",
+            "size_bytes": 607228107
+          }
+        ],
+        "n_skipped_large": 2,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v12/04-finetune.log",
+        "actual_n_files_on_disk": 12,
+        "actual_bytes_on_disk": 1367399
+      },
+      "13": {
+        "list_files_n_files": 19,
+        "list_files_total_bytes_UNRELIABLE": 16922,
+        "source": "/home/imad/Desktop/pr-project/notebook/04-finetune/v13/04-finetune.ipynb",
+        "n_files": 19,
+        "bytes_on_disk": 2028425,
+        "errors": [],
+        "skipped_large_over_100mb": [
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v13/output/finetune/DINOv2_ce_img336/seed_1/best_fp16.pt",
+            "size_bytes": 607228107
+          },
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v13/output/finetune/DINOv2_ce_img336/seed_2/best_fp16.pt",
+            "size_bytes": 607228107
+          },
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v13/output/finetune/DINOv2_ce_img336/seed_0/best_fp16.pt",
+            "size_bytes": 607228107
+          }
+        ],
+        "n_skipped_large": 3,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v13/04-finetune.log",
+        "actual_n_files_on_disk": 16,
+        "actual_bytes_on_disk": 2028425
+      },
+      "14": {
+        "list_files_n_files": 8,
+        "list_files_total_bytes_UNRELIABLE": 7136,
+        "source": "/home/imad/Desktop/pr-project/notebook/04-finetune/v14/04-finetune.ipynb",
+        "n_files": 8,
+        "bytes_on_disk": 702106,
+        "errors": [],
+        "skipped_large_over_100mb": [
+          {
+            "file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v14/output/finetune/DINOv3_ce_img336/seed_0/best_fp16.pt",
+            "size_bytes": 606268299
+          }
+        ],
+        "n_skipped_large": 1,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/04-finetune/v14/04-finetune.log",
+        "actual_n_files_on_disk": 7,
+        "actual_bytes_on_disk": 702106
+      }
+    },
+    "latest_source": "/home/imad/Desktop/pr-project/notebook/04-finetune.ipynb"
+  },
+  "05-family2-ensembles": {
+    "versions": [
+      {
+        "version": 1,
+        "status": "ERROR"
+      },
+      {
+        "version": 2,
+        "status": "COMPLETE",
+        "n_files": 8,
+        "total_bytes": 7041
+      },
+      {
+        "version": 3,
+        "status": "COMPLETE",
+        "n_files": 8,
+        "total_bytes": 7041
+      },
+      {
+        "version": 4,
+        "status": "COMPLETE",
+        "n_files": 8,
+        "total_bytes": 7041
+      },
+      {
+        "version": 5,
+        "status": "COMPLETE",
+        "n_files": 8,
+        "total_bytes": 7041
+      },
+      {
+        "version": 6,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 7,
+        "status": "COMPLETE",
+        "n_files": 9,
+        "total_bytes": 7906
+      },
+      {
+        "version": 8,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 9,
+        "status": "COMPLETE",
+        "n_files": 9,
+        "total_bytes": 7907
+      }
+    ],
+    "complete_versions": {
+      "2": {
+        "list_files_n_files": 8,
+        "list_files_total_bytes_UNRELIABLE": 7041,
+        "source": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v2/05-family2-ensembles.ipynb",
+        "n_files": 8,
+        "bytes_on_disk": 4989466,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v2/05-family2-ensembles.log",
+        "actual_n_files_on_disk": 8,
+        "actual_bytes_on_disk": 4989466
+      },
+      "3": {
+        "list_files_n_files": 8,
+        "list_files_total_bytes_UNRELIABLE": 7041,
+        "source": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v3/05-family2-ensembles.ipynb",
+        "n_files": 8,
+        "bytes_on_disk": 4989463,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v3/05-family2-ensembles.log",
+        "actual_n_files_on_disk": 8,
+        "actual_bytes_on_disk": 4989463
+      },
+      "4": {
+        "list_files_n_files": 8,
+        "list_files_total_bytes_UNRELIABLE": 7041,
+        "source": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v4/05-family2-ensembles.ipynb",
+        "n_files": 8,
+        "bytes_on_disk": 4944385,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v4/05-family2-ensembles.log",
+        "actual_n_files_on_disk": 8,
+        "actual_bytes_on_disk": 4944385
+      },
+      "5": {
+        "list_files_n_files": 8,
+        "list_files_total_bytes_UNRELIABLE": 7041,
+        "source": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v5/05-family2-ensembles.ipynb",
+        "n_files": 8,
+        "bytes_on_disk": 5939407,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v5/05-family2-ensembles.log",
+        "actual_n_files_on_disk": 8,
+        "actual_bytes_on_disk": 5939407
+      },
+      "7": {
+        "list_files_n_files": 9,
+        "list_files_total_bytes_UNRELIABLE": 7906,
+        "source": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v7/05-family2-ensembles.ipynb",
+        "n_files": 9,
+        "bytes_on_disk": 5988959,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v7/05-family2-ensembles.log",
+        "actual_n_files_on_disk": 9,
+        "actual_bytes_on_disk": 5988959
+      },
+      "9": {
+        "list_files_n_files": 9,
+        "list_files_total_bytes_UNRELIABLE": 7907,
+        "source": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v9/05-family2-ensembles.ipynb",
+        "n_files": 9,
+        "bytes_on_disk": 7021036,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles/v9/05-family2-ensembles.log",
+        "actual_n_files_on_disk": 9,
+        "actual_bytes_on_disk": 7021036
+      }
+    },
+    "latest_source": "/home/imad/Desktop/pr-project/notebook/05-family2-ensembles.ipynb"
+  },
+  "06-cbir": {
+    "versions": [
+      {
+        "version": 1,
+        "status": "ERROR"
+      },
+      {
+        "version": 2,
+        "status": "COMPLETE",
+        "n_files": 21,
+        "total_bytes": 18094
+      },
+      {
+        "version": 3,
+        "status": "COMPLETE",
+        "n_files": 20,
+        "total_bytes": 17230
+      },
+      {
+        "version": 4,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 5,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 6,
+        "status": "COMPLETE",
+        "n_files": 20,
+        "total_bytes": 17230
+      }
+    ],
+    "complete_versions": {
+      "2": {
+        "list_files_n_files": 21,
+        "list_files_total_bytes_UNRELIABLE": 18094,
+        "source": "/home/imad/Desktop/pr-project/notebook/06-cbir/v2/06-cbir.ipynb",
+        "n_files": 21,
+        "bytes_on_disk": 52500637,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/06-cbir/v2/06-cbir.log",
+        "actual_n_files_on_disk": 21,
+        "actual_bytes_on_disk": 52500637
+      },
+      "3": {
+        "list_files_n_files": 20,
+        "list_files_total_bytes_UNRELIABLE": 17230,
+        "source": "/home/imad/Desktop/pr-project/notebook/06-cbir/v3/06-cbir.ipynb",
+        "n_files": 20,
+        "bytes_on_disk": 17717609,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/06-cbir/v3/06-cbir.log",
+        "actual_n_files_on_disk": 20,
+        "actual_bytes_on_disk": 17717609
+      },
+      "6": {
+        "list_files_n_files": 20,
+        "list_files_total_bytes_UNRELIABLE": 17230,
+        "source": "/home/imad/Desktop/pr-project/notebook/06-cbir/v6/06-cbir.ipynb",
+        "n_files": 20,
+        "bytes_on_disk": 19825912,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/06-cbir/v6/06-cbir.log",
+        "actual_n_files_on_disk": 20,
+        "actual_bytes_on_disk": 19825912
+      }
+    },
+    "latest_source": "/home/imad/Desktop/pr-project/notebook/06-cbir.ipynb"
+  },
+  "07-final": {
+    "versions": [
+      {
+        "version": 1,
+        "status": "ERROR"
+      },
+      {
+        "version": 2,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 3,
+        "status": "COMPLETE",
+        "n_files": 34,
+        "total_bytes": 29774
+      },
+      {
+        "version": 4,
+        "status": "CANCEL_ACKNOWLEDGED"
+      },
+      {
+        "version": 5,
+        "status": "COMPLETE",
+        "n_files": 33,
+        "total_bytes": 28941
+      }
+    ],
+    "complete_versions": {
+      "3": {
+        "list_files_n_files": 34,
+        "list_files_total_bytes_UNRELIABLE": 29774,
+        "source": "/home/imad/Desktop/pr-project/notebook/07-final/v3/07-final.ipynb",
+        "n_files": 34,
+        "bytes_on_disk": 15847567,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/07-final/v3/07-final.log",
+        "actual_n_files_on_disk": 34,
+        "actual_bytes_on_disk": 15847567
+      },
+      "5": {
+        "list_files_n_files": 33,
+        "list_files_total_bytes_UNRELIABLE": 28941,
+        "source": "/home/imad/Desktop/pr-project/notebook/07-final/v5/07-final.ipynb",
+        "n_files": 33,
+        "bytes_on_disk": 44877425,
+        "errors": [],
+        "skipped_large_over_100mb": [],
+        "n_skipped_large": 0,
+        "log_file": "/home/imad/Desktop/pr-project/notebook/07-final/v5/07-final.log",
+        "actual_n_files_on_disk": 33,
+        "actual_bytes_on_disk": 44877425
+      }
+    },
+    "latest_source": "/home/imad/Desktop/pr-project/notebook/07-final.ipynb"
+  },
+  "08-launch-demo": {
+    "versions": [],
+    "complete_versions": {},
+    "latest_source": "/home/imad/Desktop/pr-project/notebook/08-launch-demo.ipynb"
+  },
+  "_ignored_by_user": {
+    "01-data-pipeline": {
+      "status": "ignored per user request on 2026-12-16",
+      "output_deleted": {
+        "n_files": 3705,
+        "approx": "183M",
+        "path": "01-data-pipeline/v1/output"
+      },
+      "source_kept": [
+        "01-data-pipeline.ipynb",
+        "01-data-pipeline/v1/01-data-pipeline.ipynb"
+      ],
+      "note": "Partial v1 output download (3705 of 17939 files) was deleted; notebook source retained."
+    }
+  }
+}
