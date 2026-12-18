@@ -1,9 +1,18 @@
-# Revised report (maximum 20 pages)
+# Report
 
-- **`report_revised.pdf` — revised 17-page A4 report**, including cover. The cover follows the attached draft's four-member roster and matricules, with a refreshed fundus-photo design. Content follows the course brief: introduction/problem statement, dataset and preparation, literature/rationale, complete methodology and three families, reproducible experiments/results, critical analysis, limitations, conclusion, references and reproducibility appendix.
-- **`report_revised.tex` — source** for that PDF. Figures are in `figs/`; external-image licence details are in `../assets/external/CREDITS.md`. Compile from this directory with `pdflatex report_revised.tex` twice.
-- The attached 40-page draft was used as input for detailed project context, roster, technical parameters and reference topics. Key final scores and data counts were checked against `../results/` CSVs and the committed manifests. Main reported final metrics: QWK 0.902 DDR test, 0.766 Messidor-2, 0.867 APTOS; referable AUROC 0.980/0.956/0.955.
-- The report identifies data and protocol issues (ungradable images, missing Messidor-2 labels, duplicate leakage, pretraining contamination, class ambiguity and domain shift) and their project-level handling. It does not describe personal/internal execution mistakes.
-- The from-scratch autoencoder and self-supervised training run are explicitly marked as not completed and left for future work.
+- **`report.pdf` / `report.tex` — FINAL report (20 pages, A4)** — set from
+  `~/Downloads/report.tex` exactly as supplied; figures in `fig/`.
+  Compile: `cd report && pdflatex report.tex` twice.
+  Covers the full brief: introduction/problem statement, dataset and
+  preparation with leak-free protocol, state of the art and rationale,
+  methodology (classical baseline + three families), experimentation and
+  results, critical analysis, limitations, future work, conclusion,
+  references and reproducibility appendix.
+- `report_revised.pdf` / `.tex` — previous revised 17-page version.
+- `report_20p.pdf` / `.tex`, `report_19p_backup.*` — earlier drafts kept for reference.
+- `report_dune.pdf` — defense deck build, unchanged.
 
-Previous drafts are retained for reference: `report_20p.pdf` (earlier 17-page layout), `report.pdf`, `report_19p_backup.pdf`, and `report_dune.pdf`.
+Key verified results: QWK 0.902 DDR test / 0.766 Messidor-2 / 0.867 APTOS;
+referable AUROC 0.980/0.956/0.955; CBIR mAP@10 0.812 (DDR test).
+The autoencoder and from-scratch SSL runs are explicitly listed as not
+completed (limitations/future work), not as results.

@@ -7,6 +7,8 @@ __pycache__/
 data/cache512/
 **/cache512/
 *.jpg
+!report/fig/*.jpg
+!report/figs/*.jpg
 *.jpeg
 !assets/external/*.jpg
 
