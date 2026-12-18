@@ -1,0 +1,496 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[most]{tcolorbox}
+
+\graphicspath{{../}}
+\definecolor{navy}{HTML}{0F2A44}
+\definecolor{teal}{HTML}{0E7C7B}
+\definecolor{orange}{HTML}{E8871E}
+\definecolor{lightgrey}{HTML}{EAF2F8}
+\definecolor{midgrey}{HTML}{5D6D7E}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{teal}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont={bf,color=navy}}
+\renewcommand{\arraystretch}{1.15}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{midgrey}Automated Diabetic Retinopathy Grading}
+\fancyhead[R]{\small\color{midgrey}Pattern Recognition Project}
+\fancyfoot[C]{\small\color{midgrey}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{keybox}{colback=lightgrey,colframe=teal,boxrule=0.8pt,arc=2mm,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{warnbox}{colback=orange!8,colframe=orange,boxrule=0.8pt,arc=2mm,left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+\begin{document}
+
+% ---------------- Title page ----------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.2cm}
+{\color{teal}\rule{\textwidth}{1.2pt}}\\[6mm]
+{\small\color{teal}\textbf{UMBB --- FACULTY OF SCIENCES \quad|\quad COMPUTER SCIENCE DEPARTMENT}}\\[4mm]
+{\small Master 2 I2A \quad$\cdot$\quad Pattern Recognition Module}\\[14mm]
+{\LARGE\bfseries\color{navy} Generalizable Diabetic Retinopathy\\[3mm] Grading and Similar-Case Retrieval\\[3mm] with Retinal Foundation Models}\\[8mm]
+{\large\color{midgrey} Trained on DDR (China) --- tested zero-shot on Messidor-2 (France) and APTOS (India)}\\[12mm]
+\includegraphics[width=0.52\textwidth]{assets/external/blausen_diabetic_retinopathy.png}\\[3mm]
+{\small\color{midgrey} Healthy eye (top) vs.\ diabetic retina (bottom) and magnified fundus.\newline
+Illustration: Blausen Medical, CC BY 3.0 (see Credits in the References).}\\[12mm]
+{\color{teal}\rule{\textwidth}{1.2pt}}\\[8mm]
+{\large Group members: Imad \quad$\cdot$\quad Hicham \quad$\cdot$\quad Mohammed}\\[4mm]
+{\large December 2026}\\[16mm]
+{\small Code, frozen split manifests and all result tables:\newline \url{https://github.com/medjdene22/automated-diabetic-retinopathy}}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------- Abstract ----------------
+\begin{abstract}
+\noindent\textbf{Context.} Diabetic retinopathy (DR) is a leading cause of preventable blindness, and population screening depends on scarce specialist grading capacity. Automated grading from a single colour fundus photograph is therefore a high-value pattern-recognition problem --- and a hard one: classes are severely imbalanced and ordinal, lesions are a few pixels wide, cameras and hospitals differ, and labels themselves are ambiguous between adjacent grades.
+
+\noindent\textbf{Task and protocol.} We grade one fundus photo into the 5-level ICDR scale (0 = no DR, \dots, 4 = proliferative DR), predict binary \emph{referable DR} (grade $\ge 2$), and retrieve the most similar already-graded cases (CBIR). DDR is the only training/tuning set (official split, frozen in committed CSV manifests); Messidor-2 and APTOS are evaluated \textbf{once, zero-shot} at the end, with the threshold, temperature and epoch all selected on DDR validation only.
+
+\noindent\textbf{Approach (three course families).} (1)~\emph{Representations:} a 414-descriptor classical baseline, frozen foundation-model embeddings (DINOv2, DINOv3, RETFound-DINOv2, RETFound-MAE) with linear probes, then full fine-tuning; (2)~\emph{Ensembles:} bagging with out-of-bag error, XGBoost boosting, and stacking on out-of-fold predictions; (3)~\emph{Specialized module:} FAISS cosine CBIR with a triplet metric-learning head, graded-relevance metrics (nDCG, mAP@10) and a weighted $k$-NN vote.
+
+\noindent\textbf{Results.} The final model --- fine-tuned DINOv2 ViT-L at 336\,px, 3 seeds averaged --- reaches quadratic weighted kappa (QWK) \textbf{0.902} on DDR test, \textbf{0.766} on Messidor-2 and \textbf{0.867} on APTOS (referable AUROC 0.980/0.956/0.955), against 0.572/0.308/0.492 for the classical baseline. CBIR on the fine-tuned features reaches mAP@10 0.812 (DDR test). Two findings matter as much as the headline numbers: a generalist encoder (DINOv2) beat the retina-specific RETFound on every test set, and performance drops substantially under country/camera shift even when the model is unchanged --- a drop our leakage and duplicate audits show is \emph{not} an artefact of the split.
+\end{abstract}
+
+\vspace{4mm}
+\begin{keybox}
+\textbf{Keywords:} diabetic retinopathy grading; fundus imaging; foundation models (DINOv2, RETFound); linear probing; fine-tuning; ensembles; stacking; CBIR; domain shift; leakage audit; QWK.
+\end{keybox}
+
+% ---------------- 1 Introduction ----------------
+\section{Introduction}
+
+\subsection{Why diabetic retinopathy, why now}
+Diabetic retinopathy is damage to the retinal blood vessels caused by diabetes. As diabetes prevalence rises worldwide, more patients need regular retinal screening, but trained graders are scarce and screening volume is large. A fundus camera photograph captures the whole problem in one image: microaneurysms, haemorrhages, hard and soft exudates, venous changes and, in the proliferative stage, fragile new vessels (Figure~\ref{fig:fundus}). Automatic grading that is accurate \emph{and} honest about when it transfers to a new hospital would directly support screening programmes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{assets/diagrams/annotated_normal_fundus.png}
+\caption{An annotated normal fundus photograph (right eye): the bright optic disc nasally, the dark macula/fovea centrally, and the retinal vascular arcades. Photo: M.~H\"aggstr\"om, CC0 (Wikimedia Commons). DR lesions appear as small red dots (microaneurysms, haemorrhages), bright yellow-white deposits (hard exudates) and cotton-wool spots.}
+\label{fig:fundus}
+\end{figure}
+
+\subsection{Task definition}
+Given one colour fundus photo, the system must:
+\begin{enumerate}[leftmargin=*]
+\item predict the ICDR grade $g\in\{0,1,2,3,4\}$ (ordinal);
+\item predict \emph{referable DR} $y=\mathbb{1}[g\ge2]$, the clinically actionable screening decision;
+\item retrieve the $k$ most similar \emph{already graded} DDR cases, with an ordinal-aware relevance notion.
+\end{enumerate}
+The primary metric is quadratic weighted kappa (QWK), which penalizes a two-grade error four times a one-grade error --- the right geometry for an ordinal medical scale.
+
+\subsection{What the course brief requires, and how we answer it}
+The module requires one complete, reproducible pipeline mobilizing at least three course families, a classical baseline first, a frozen leak-free split, visualizations, and an honest error/limitations discussion. Table~\ref{tab:brief} maps each requirement to the corresponding part of this project.
+
+\begin{table}[H]
+\centering\small
+\caption{From brief requirements to project components.}
+\label{tab:brief}
+\begin{tabularx}{\textwidth}{@{}p{0.34\textwidth}X@{}}
+\toprule
+\textbf{Requirement} & \textbf{This project} \\
+\midrule
+Classical descriptor baseline & 414 hand-crafted descriptors + LogReg/SVM-RBF (\S5) \\
+Family 1: learned representations & Frozen probes + full fine-tuning of DINOv2/DINOv3/RETFound (\S6) \\
+Family 2: advanced ensembles & Bagging (OOB), XGBoost, stacking with OOF predictions (\S7) \\
+Family 3: specialized module & CBIR with metric head, graded nDCG/mAP, ITQ hashing (\S8) \\
+Real problem, justified difficulty & DR screening; imbalance, tiny lesions, domain shift (\S2) \\
+Frozen split, no leakage & Official DDR split in committed manifests; duplicate/leakage audit (\S3--4) \\
+Visualize & Embedding maps, confusion matrices, error galleries, Grad-CAM vs lesion masks (\S10--12) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Contributions}
+\begin{itemize}
+\item A leak-audited, frozen three-dataset protocol (DDR train/val/test; Messidor-2/APTOS strictly external) with duplicate and contamination checks that are reported alongside every headline number.
+\item A controlled comparison of generalist vs.\ retina-specific foundation models under identical fine-tuning, showing DINOv2 ahead of RETFound-DINOv2 on all three test sets, and 336\,px input worth +0.038 QWK on DDR test (+0.059 on Messidor-2).
+\item Evidence that ensembles help frozen features in-domain (+0.04 QWK) but do not transfer externally, while fine-tuned features transform both grading (0.902) and retrieval (mAP@10 0.812).
+\item An ordinal-aware CBIR study (graded nDCG, per-grade mAP, database-size and hashing curves) plus a working Gradio demo: grade, referable flag, Grad-CAM and top-5 similar graded cases.
+\end{itemize}
+
+% ---------------- 2 Difficulty ----------------
+\section{Why this problem is difficult}
+
+Each difficulty below is a property of the \emph{data and task}, verified in our exploration; the countermeasure is built into the protocol.
+
+\textbf{Severe class imbalance.} In DDR, grade 0 has 6,266 images but severe NPDR (grade 3) only 236 --- a $26\times$ gap (Figure~\ref{fig:classdist}). Accuracy is meaningless here; we use QWK, balanced accuracy, per-class recall and a binary referable endpoint, with square-root class-balanced sampling (rare grades oversampled $2$--$7\times$, not $26\times$) and class-weighted losses. Validation/test are never oversampled.
+
+\textbf{Ordinal, ambiguous labels.} Adjacent grades differ by a handful of lesions; even specialists disagree, which is why Messidor-2 grades were re-adjudicated by Google's team~\cite{krause}. Grade 1 (mild) is the weak class for every model we trained (recall 0.44 on DDR test, 0.03 on APTOS for the final model) --- a label-boundary problem, addressed with QWK, ordinal-aware losses (tested), graded retrieval relevance, and explicit per-grade reporting rather than a single accuracy number.
+
+\textbf{Tiny lesions, low input resolution.} Microaneurysms span a few pixels in a $\sim$3000\,px image, but ViT foundation models consume 224$\times$224. Our resolution ablation shows this is not cosmetic: 224$\rightarrow$336\,px gains +0.038 QWK on DDR test and +0.059 on Messidor-2, far above seed noise.
+
+\textbf{Noise, quality and heterogeneous cameras.} DDR spans 147 hospitals; images include an ``ungradable'' class (removed, \S4) and widely varying exposure, field of view and background colour. One background-aware crop function is applied identically to all three datasets (including BGR$\rightarrow$RGB conversion), because in comparable studies skipping the training-time contrast step on the external set alone cost 0.13 QWK~\cite{boumeshed}.
+
+\textbf{Domain shift.} Different countries, cameras and grading protocols shift both images and label distributions. Frozen embeddings encode \emph{which dataset} an image came from with 0.973--0.992 balanced accuracy. Within-dataset DR grading is close to saturated (QWK $\sim$0.85--0.93~\cite{eviproto,mafnet}); the open problem --- and our main object of study --- is generalization: published APTOS$\rightarrow$Messidor-2 transfer collapses from 0.896 to 0.642 QWK~\cite{orderdr}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{results/figures/class_distribution.png}
+\caption{Grade distribution per dataset (log counts). DDR grade 3 (236 images) vs grade 0 (6,266) is the central imbalance; Messidor-2 grade 4 has only 35 images, so its per-class intervals are wide.}
+\label{fig:classdist}
+\end{figure}
+
+% ---------------- 3 Datasets ----------------
+\section{Datasets, preprocessing and protocol}
+
+\begin{table}[H]
+\centering\small
+\caption{Datasets and roles. DDR is the only dataset trained or tuned on.}
+\label{tab:datasets}
+\begin{tabularx}{\textwidth}{@{}l l X l@{}}
+\toprule
+\textbf{Dataset} & \textbf{Role} & \textbf{Grades 0/1/2/3/4 (n)} & \textbf{Split} \\
+\midrule
+DDR (China, 147 hospitals) & train/val/test & 6,266 / 630 / 4,477 / 236 / 913 (12,522) & Official: 6,260 / 2,503 / 3,759 \\
+Messidor-2 (France) & external test 1 & 1,017 / 270 / 347 / 75 / 35 (1,744) & All test (zero-shot) \\
+APTOS 2019 (India) & external test 2 & 1,805 / 370 / 999 / 193 / 295 (3,662) & All test (zero-shot) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Grading sources.} DDR grades and official split come with the dataset~\cite{ddr}; the 757-image lesion-mask subset is used only to audit attention maps (\S12). The official Messidor-2 release contains images \emph{without} DR grades, so we use the Krause adjudicated grades~\cite{krause,messidor}; patient ids come from the eye-pairing file (874 examinations, 1,744 gradable images). All 3,662 labelled APTOS images form a single external test set (the mirror's own split is ignored)~\cite{aptos}.
+
+\textbf{Preprocessing (one function for every dataset).} Read $\rightarrow$ RGB $\rightarrow$ crop to the fundus disc (background colour read from the image border, so grey/white-background images crop correctly) $\rightarrow$ black out everything outside the disc $\rightarrow$ pad to square (no squashing) $\rightarrow$ resize and cache at 512\,px (JPEG q=95). After the background-aware fix, only 1 of 17,928 cached images has non-black corners. Augmentation for fine-tuning: random crop 80--100\%, horizontal/vertical flips, rotation up to 180$^\circ$, mild colour jitter (brightness/contrast 0.2, saturation 0.1, hue 0.02) --- a fundus has no canonical orientation beyond left/right eye, and wide crops protect lesions.
+
+\textbf{Frozen manifests.} The split is committed once as CSVs in \texttt{data/manifests/} (\texttt{ddr\_train/val/test.csv}, \texttt{messidor2.csv}, \texttt{aptos.csv}, plus the combined \texttt{all.csv} the stages read) with image id, grade, split, patient id and duplicate flags. \textbf{Never re-split.} Normalization, PCA and scalers are fitted on DDR train only; stacking uses out-of-fold predictions; the CBIR database for evaluation is DDR train only.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{results/figures/samples_per_grade.png}
+\caption{Sample fundus images per true grade (DDR). The visual difference between grades 0--1 and 2--4 is subtle at thumbnail scale --- precisely the difficulty of the task.}
+\label{fig:samples}
+\end{figure}
+
+% ---------------- 4 Data problems ----------------
+\section{Data problems found --- and how they were fixed}
+
+A pattern-recognition pipeline is only as honest as its data audit. Table~\ref{tab:problems} lists every dataset/protocol problem we found, the evidence, and the fix adopted in the final protocol. Leakage items are marked $\bigstar$.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Dataset and protocol problems, evidence, and fixes.}
+\label{tab:problems}
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}X X@{}}
+\toprule
+\textbf{Problem} & \textbf{Evidence} & \textbf{Fix / protocol decision} \\
+\midrule
+Ungradable images in DDR & 1,151 of 13,673 are class 5 (ungradable) & Removed from grading; count reported. Remaining split 6,260/2,503/3,759 \\
+Messidor-2 has no official grades & Release ships images only; mirrors have undocumented label origin & Krause adjudicated grades~\cite{krause}; 4 ungradable excluded; bootstrap by patient \\
+$\bigstar$ Train$\rightarrow$val/test near-duplicates (leakage) & 15 val + 11 test images duplicate a DDR train image & Test also reported without them (3,748 images); CBIR queries exclude the 11; headline numbers unchanged \\
+$\bigstar$ Duplicates \emph{within} datasets & 179 pairs in DDR (4 conflicting grades), 148 in APTOS (43 conflicting), 4 in Messidor-2 & High-pass green-channel fingerprint with top-10 shared patterns removed; conflicting pairs reported, external sets kept as-is (zero-shot honesty) \\
+$\bigstar$ Naive fingerprinting flags false pairs & Shared dust/lighting patterns match thousands of unrelated images & Project out the 10 strongest collection-wide components + suspect-cluster rule before pairing \\
+$\bigstar$ Backbone pre-training contamination & RETFound-Green pre-trained on \emph{all} of DDR; FLAIR on DDR+APTOS~\cite{green,revision} & Both excluded; contamination table in the report (\S6) --- a model cannot be tested on images it memorized without labels \\
+Heterogeneous image backgrounds & Grey/white-background images crop to the wrong disc with border-naive cropping & Background colour read from the image border; disc = convex hull of largest region; 1/17,928 bad corners after fix \\
+Near-duplicates inside DDR train & 2.2\% of train images have a $>$0.95-cosine neighbour in train (val 0.5\%, test 0.3\%) & Out-of-fold/out-of-bag scores flagged as optimistic; headline = held-out DDR test \\
+DDR val easier than DDR test & Domain AUC train/val 0.68--0.71 vs train/test 0.76; 1-NN QWK 0.68--0.70 (val) vs 0.54--0.57 (test), for \emph{every} model family & DDR \textbf{test} is the headline set; val used only for selection as designed \\
+Label ambiguity (grade 1) & Grade-1 recall 0.44 (DDR/M2), 0.03 (APTOS) for the final model & QWK primary; per-grade recall always reported; ordinal-aware decoding tested and rejected when it failed to transfer (\S7) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{warnbox}
+\textbf{Why the duplicate audit matters.} Without it, a model can ``generalize'' by recognizing a near-copy of a training image under a different filename --- inflating val/test scores and, for CBIR, returning the query's own twin as its top hit. Our audit therefore runs \emph{before} any training, its outputs (duplicate flags) are committed in the manifests, and every retrieval/classification headline is checked on the de-duplicated test subset (3,748 images; QWK changes by $\le$0.001).
+\end{warnbox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{results/figures/dup_pairs_check.png}
+\caption{Visual check of the most similar image pairs found by the duplicate audit: true near-duplicates (same retina, same lesions) versus hard negatives. Pairs with conflicting grades are retained in the external sets and reported --- they are part of the measurement reality of zero-shot evaluation.}
+\label{fig:dup}
+\end{figure}
+
+% ---------------- 5 Classical ----------------
+\section{Classical baseline (before any deep model)}
+
+Following the brief, we fix a bar with hand-crafted features before any learned representation. Inside the fundus disc, on a 256\,px copy with CLAHE (clip 2.0, $8\times8$ tiles) on the green channel, we compute \textbf{414 descriptors}: HSV/RGB colour (38), LBP + GLCM texture (40), HOG shape (324), and morphological lesion proxies --- bright-spot top-hat and dark-spot/black-hat statistics (12). Standardized features feed logistic regression and an RBF-SVM (Platt-scaled, 3-fold calibration), both class-weighted; $C$ is tuned on DDR val.
+
+\begin{table}[H]
+\centering\small
+\caption{Classical baseline (QWK). Logistic regression is retained as the reference baseline.}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Model} & \textbf{DDR test} & \textbf{Messidor-2} & \textbf{APTOS} \\
+\midrule
+LogReg (414 descriptors) & 0.572 & 0.308 & 0.492 \\
+SVM-RBF (414 descriptors) & 0.495 & 0.282 & 0.561 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gap to later models is itself informative: colour/texture statistics carry real signal (referable AUROC 0.78 on DDR) but cannot localize the few-pixel lesions that define the grades --- and they transfer worst of all families evaluated (Messidor-2 QWK 0.31). Every subsequent stage is judged against this honest floor.
+
+% ---------------- 6 Family 1 ----------------
+\section{Family 1: learned representations}
+
+\subsection{Backbone choice and the contamination check}
+We compare a retina-specific model, a generalist model, and their self-supervised variants under an identical protocol (224\,px frozen stage; details in \S6.3 for fine-tuning). Table~\ref{tab:backbones} is the leakage argument of this report: a backbone whose self-supervised pre-training already saw the test images inflates results even without labels, so two popular retinal models are excluded on principle.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Backbone contamination audit (pre-training data vs.\ our test sets).}
+\label{tab:backbones}
+\begin{tabularx}{\textwidth}{@{}l l X l@{}}
+\toprule
+\textbf{Backbone} & \textbf{Size} & \textbf{Pre-training} & \textbf{Verdict} \\
+\midrule
+RETFound-DINOv2 (\texttt{dinov2\_meh}) & ViT-L $\sim$300M & 904K Moorfields fundus, DINOv2 init & Main specialist; no DDR/M2/APTOS \\
+RETFound-MAE (\texttt{mae\_natureCFP}) & ViT-L $\sim$300M & MEH-MIDAS + Kaggle EyePACS~\cite{zhou2023} & Specialist comparison (MAE vs DINO) \\
+DINOv2 / DINOv3 & ViT-L 303M & Natural images (LVD-142M / 1.7B)~\cite{dinov2,dinov3} & Generalist control \\
+RETFound-Green & ViT-S & AIROGS + \textbf{all of DDR} + ODIR~\cite{green} & \textbf{Excluded (DDR seen)} \\
+FLAIR & ResNet-50 & Includes \textbf{DDR + APTOS}~\cite{revision} & \textbf{Excluded (seen)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Frozen embeddings and linear probes}
+Each backbone's last-layer tokens (CLS $\oplus$ patch-mean concatenation won the pooling ablation for every backbone) are extracted once per dataset and cached; probes, ensembles and CBIR then run on these vectors in seconds. $C$ is chosen on DDR val.
+
+\begin{table}[H]
+\centering\small
+\caption{Frozen linear probes (QWK; 95\% CIs in \texttt{results/linear\_probe.csv}).}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Backbone (frozen)} & \textbf{DDR test} & \textbf{Messidor-2} & \textbf{APTOS} \\
+\midrule
+RETFound-MAE & 0.686 & 0.333 & 0.596 \\
+RETFound-DINOv2 & 0.737 & 0.546 & 0.551 \\
+DINOv2 & 0.741 & 0.597 & 0.803 \\
+DINOv3 & 0.743 & 0.569 & 0.810 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three conclusions follow. (i) DINO-style pre-training dominates MAE on identical retinal data (RETFound-DINOv2 $-$ RETFound-MAE = +0.051 [0.034, 0.069] on DDR test, +0.213 on Messidor-2). (ii) The generalist matches or beats the specialist frozen --- most starkly on APTOS, where RETFound-DINOv2 collapses to 0.551 vs DINOv2's 0.803 --- consistent with recent frozen-transfer benchmarks~\cite{poyrazer}. (iii) Frozen features are a \emph{representation comparison}, not a solution: every frozen model sits far below fine-tuning (\S6.3). Label efficiency (1\% = 62 labels: QWK $\approx$0.45--0.55; 10\% = 627: $\approx$0.62--0.68; 100\%: 0.69--0.74) and a dataset-identity probe (balanced accuracy 0.973--0.992) quantify how label-efficient yet domain-entangled these embeddings are (Figure~\ref{fig:maps}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{results/figures/map_DINOv2.png}
+\caption{PCA/UMAP maps of frozen DINOv2 embeddings (top: by grade; bottom: by dataset), from \texttt{results/figures/map\_*.png}. Grade structure exists but dataset structure dominates --- the geometry of domain shift.}
+\label{fig:maps}
+\end{figure}
+
+\subsection{Full fine-tuning}
+Recipe (identical for every backbone): ViT-L + linear head on mean patch tokens; AdamW, base LR $5{\times}10^{-3}\cdot B/256$ ($6.25{\times}10^{-4}$ at effective batch 32), layer-wise LR decay 0.65, weight decay 0.05, drop path 0.2, 3 warm-up epochs $\rightarrow$ cosine to $10^{-6}$, 20 epochs with early stop (patience 6) on DDR val QWK; square-root class-balanced sampling; fp16 on 2$\times$T4; horizontal-flip TTA; 3 seeds with averaged probabilities. Loss ablations: cross-entropy (default), CORAL ordinal, MSE regression; plus EMA + strong augmentation and input size 224 vs 336\,px.
+
+\begin{table}[H]
+\centering\small
+\caption{Fine-tuned models (3 seeds averaged unless noted; QWK).}
+\label{tab:ft}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Run} & \textbf{DDR test} & \textbf{Messidor-2} & \textbf{APTOS} \\
+\midrule
+RETFound-DINOv2 @224 & 0.841 & 0.616 & 0.789 \\
+DINOv2 @224 & 0.861 & 0.698 & 0.860 \\
+DINOv2 @224 (MSE loss, 1 seed) & 0.872 & 0.730 & 0.853 \\
+DINOv2 @224 (EMA+strong aug, 1 seed) & 0.855 & 0.717 & 0.861 \\
+DINOv3 @336 (1 seed) & 0.896 & 0.700 & 0.859 \\
+\textbf{DINOv2 @336 (final)} & \textbf{0.902} & \textbf{0.766} & \textbf{0.867} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+DINOv2 beats RETFound-DINOv2 on DDR test by +0.020 [0.008, 0.032] (paired bootstrap) and on both external sets --- the retinal-specialist inductive bias did not survive contact with fine-tuning on DDR. Input resolution is the single largest controllable factor (+0.038 DDR, +0.059 Messidor-2 vs seed SDs 0.010/0.025); MSE-loss and EMA variants stay within seed noise, and MSE additionally worsens calibration, so neither is retained. DINOv3 (1 seed @336) does not significantly improve on DINOv2 336 (difference $-0.006$ $[-0.015, 0.003]$; ensembling the two: +0.004 $[-0.003, 0.011]$), so the final model remains DINOv2@336. Best epochs vary widely between seeds (e.g.\ 17/3/19 for RETFound) at near-identical val QWK --- epoch selection is noisy, which is precisely why we average 3 seeds.
+
+% ---------------- 7 Family 2 ----------------
+\section{Family 2: advanced ensembles}
+
+Inputs are the frozen embeddings (PCA-128 fitted on DDR train) and/or the classical descriptors. \textbf{Bagging:} random forest with out-of-bag QWK reported against val/test --- for RETFound-DINOv2, OOB 0.691 vs val 0.742 vs test 0.549: OOB tracks val, both optimistic vs test, mirroring the near-duplicate structure of train (\S4). \textbf{Boosting:} XGBoost with early stopping on DDR val (best DDR-test row: DINOv3 features, 0.659). \textbf{Stacking:} 5-fold stratified out-of-fold predictions on DDR train feed a logistic meta-learner; variants use 3--7 base models (probes, XGBoost, classical set, CBIR $k$-NN vote).
+
+\begin{table}[H]
+\centering\small
+\caption{Ensembles on frozen features (QWK). Stacking helps in-domain only.}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Method} & \textbf{DDR test} & \textbf{Messidor-2} & \textbf{APTOS} \\
+\midrule
+Bagging: RF on PCA-128 RETFound-DINOv2 & 0.549 & 0.454 & 0.782 \\
+Boosting: XGBoost on PCA-128 RETFound-DINOv2 & 0.656 & 0.540 & 0.803 \\
+Stacking, 3 probes (OOF) & 0.788 & 0.592 & 0.752 \\
+Stacking, 6 base models (OOF) & 0.776 & 0.586 & 0.769 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Stacking beats the best single probe on DDR test by +0.034 to +0.047 (intervals exclude 0) but gains nothing on Messidor-2/APTOS, and every frozen-feature ensemble remains far below fine-tuning. Combining fine-tuned backbones (DINOv2+RETFound average: +0.002 $[-0.007, 0.011]$), expected-grade decoding with val-tuned cut-points (raises DDR test to 0.917 but \emph{lowers} Messidor-2 to 0.740 and APTOS to 0.852), and blends fitted on DDR val (0.967 cross-validated on val, 0.898/0.679 on DDR test/Messidor-2) all fail the same way: \textbf{decision rules fitted to DDR val do not transfer across domains}. None is used for headline results. Lesson retained for the report: ensemble diversity on frozen features cannot substitute for adapting the representation itself.
+
+% ---------------- 8 Family 3 ----------------
+\section{Family 3: content-based image retrieval (CBIR)}
+
+\textbf{Design.} Database = DDR train (6,260 L2-normalized vectors) for evaluation; train+val (8,763) for the demo index. Exact cosine search (FAISS \texttt{IndexFlatIP}) --- at this scale milliseconds suffice, and cosine is justified because ViT embedding magnitude carries little semantics. Queries: DDR val (all choices made here), DDR test minus its 11 train duplicates, Messidor-2, APTOS. Representations compared: classical, frozen backbones, fine-tuned DINOv2@336 features; processing compared: raw cosine, database centring, PCA-whitening-128, per-dataset centring (transductive), and a \textbf{metric head} --- MLP to 128-d with batch-hard triplet loss whose margin grows 0.15 per grade step (ordinal-aware by construction), 3 seeds.
+
+\textbf{Metrics.} Because grades are ordinal, a moderate neighbour for a severe query is partly right: we report same-grade P@$k$/mAP@10, same-referable P@10, nDCG@10 with gains (2 = same grade, 1 = one apart, 0 = further), and mean grade error, all with 1,000-resample paired bootstrap (Messidor-2 by patient). A weighted $k$-NN vote turns retrieval into a classifier for comparison with the probes/fine-tuned model.
+
+\begin{table}[H]
+\centering\small
+\caption{CBIR results (database = DDR train). Best configuration selected on DDR val only.}
+\label{tab:cbir}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{mAP@10 DDR} & \textbf{mAP@10 M2} & \textbf{mAP@10 APTOS} \\
+\midrule
+Random ranking & 0.230 & 0.231 & 0.218 \\
+Classical, raw cosine & 0.463 & 0.301 & 0.315 \\
+Frozen DINOv2, raw & 0.508 & 0.381 & 0.412 \\
+Frozen RETFound-DINOv2, raw & 0.525 & 0.360 & 0.389 \\
+Frozen DINOv2 + metric head & 0.624 & 0.492 & 0.576 \\
+Frozen RETFound-DINOv2 + metric head & 0.637 & 0.488 & 0.580 \\
+Fine-tuned DINOv2@336, raw & 0.805 & 0.623 & 0.714 \\
+\textbf{Fine-tuned DINOv2@336 + metric head} & \textbf{0.812} & \textbf{0.635} & \textbf{0.715} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fine-tuned features retrieve \emph{far} better than any frozen representation (0.805 vs 0.525 mAP@10 on DDR test). The metric head adds +0.05 to +0.13 nDCG@10 to every frozen backbone (intervals exclude 0) but nothing significant on fine-tuned features (+0.001) --- fine-tuning has already learned the ordinal geometry. Per-dataset centring is inconsistent (+0.027 nDCG on APTOS, $-$0.031 on Messidor-2): the domain shift is not a simple global offset, echoing~\cite{denner,fang} that off-the-shelf embeddings are a retrieval baseline, not a cure. As a classifier the $k$-NN vote on fine-tuned features + head reaches QWK 0.891/0.772/0.865 (DDR/M2/APTOS) vs 0.902/0.766/0.867 for the 3-seed classifier --- retrieval alone nearly matches the classifier, on a \emph{single} seed's features. Per-grade mAP@10 on DDR test (0.958 / 0.211 / 0.702 / 0.479 / 0.850 for grades 0--4) exposes grade 1 as hard for retrieval too, and grade 4 collapsing externally (0.285 M2, 0.293 APTOS). Practically: the database can shrink to 314 images (5\%) for $-$0.009 nDCG, and 128-bit ITQ codes (16 bytes/image, $32\times$ smaller) cost only 0.007--0.009 nDCG --- compact clinical archives are feasible.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{results/figures/cbir_gallery_DDR_test.png}
+\caption{CBIR query galleries (DDR test): query with true grade, predicted grade, and the top-5 retrieved DDR-train neighbours with their grades --- the ``show me confirmed similar cases'' evidence a clinician can inspect. Failure galleries (wrong-grade neighbours) are in \texttt{results/figures/cbir\_failures\_*.png}.}
+\label{fig:cbir}
+\end{figure}
+
+% ---------------- 9 Evaluation ----------------
+\section{Evaluation protocol}
+
+QWK is primary everywhere; every number carries a 1,000-resample bootstrap 95\% CI (Messidor-2 resampled \emph{by patient}), and model pairs are compared with \emph{paired} bootstrap differences on shared resamples --- a difference is claimed only when its interval excludes 0. Referable DR: AUROC plus sensitivity/specificity at the threshold fixed on DDR val (0.342, Youden). Calibration: ECE/Brier/reliability plots, temperature fitted on DDR val only and reported raw-vs-scaled on every set. Fine-tuned runs: 3 seeds, mean $\pm$ SD, with seed/hyperparameters/commit/backbone logged per run (\texttt{done.json}). External sets: zero-shot, no retraining, no threshold change. The pipeline diagram (Figure~\ref{fig:pipeline}) summarizes the protocol end-to-end.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/diagrams/pipeline_diagram.png}
+\caption{End-to-end pipeline: one frozen split feeds all three families; external sets are scored once at the end. Stage numbers refer to \texttt{notebooks/} and \texttt{src/}.}
+\label{fig:pipeline}
+\end{figure}
+
+% ---------------- 10 Results ----------------
+\section{Results synthesis}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Master ladder (QWK; referable AUROC in \texttt{results/master\_table.csv}). Final row is the shipped model.}
+\label{tab:master}
+\begin{tabularx}{\textwidth}{@{}Xccc@{}}
+\toprule
+\textbf{Method} & \textbf{DDR test} & \textbf{Messidor-2} & \textbf{APTOS} \\
+\midrule
+Classical + LogReg & 0.572 & 0.308 & 0.492 \\
+Frozen DINOv2 probe & 0.741 & 0.597 & 0.803 \\
+Stacking (frozen, OOF) & 0.776 & 0.586 & 0.769 \\
+Fine-tuned RETFound-DINOv2 @224 & 0.841 & 0.616 & 0.789 \\
+Fine-tuned DINOv2 @224 & 0.861 & 0.698 & 0.860 \\
+CBIR $k$-NN vote (FT features + head) & 0.891 & 0.772 & 0.865 \\
+\textbf{Fine-tuned DINOv2 @336, 3 seeds} & \textbf{0.902} & \textbf{0.766} & \textbf{0.867} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The final model (temperature-scaled 3-seed mean) scores QWK 0.930 [0.918, 0.940] on DDR val and \textbf{0.902 [0.890, 0.913]} on DDR test (accuracy 0.853, macro-F1 0.698, within-one-grade 94.8\%), referable AUROC 0.980 with sensitivity 0.875 / specificity 0.971 at the val threshold. Externally: Messidor-2 QWK 0.766 [0.730, 0.802], AUROC 0.956; APTOS QWK 0.867 [0.857, 0.876], AUROC 0.955 but ECE 0.120 --- confident and miscalibrated under shift, exactly what a screening deployment must monitor (Figure~\ref{fig:final}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{results/figures/master_ladder.png}
+\caption{The QWK ladder on the three test sets: each representation step (classical $\rightarrow$ frozen $\rightarrow$ fine-tuned $\rightarrow$ 336\,px) is worth more than any ensemble on top of the previous step.}
+\label{fig:ladder}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{results/figures/final_confusion.png}
+\caption{Final-model confusion matrices (row-normalized). Errors concentrate on neighbouring grades --- mild (1) vs none/moderate, and severe (3) vs its neighbours --- consistent with ordinal label ambiguity rather than random failure.}
+\label{fig:final}
+\end{figure}
+
+\subsection{Where does the external drop come from?}
+Messidor-2 loses 0.136 QWK against DDR test, of which only 0.020 is explained by its different grade mix (reweighting decomposition); APTOS loses 0.035. The remainder is genuine domain shift: camera/colour statistics (dataset-identity probe $\approx$0.98), grading-protocol differences (grade-4 recall 0.90 on DDR vs 0.29 on Messidor-2 and 0.32 on APTOS; grade-1 recall 0.03 on APTOS), and label noise in duplicate pairs (\S4). Temperature scaling fitted on DDR val does not repair external calibration (DDR test ECE 0.018$\rightarrow$0.028; Messidor-2 0.046$\rightarrow$0.044; APTOS 0.131$\rightarrow$0.120) --- reported as-is, because recalibrating on a test set would itself be leakage.
+
+% ---------------- 11 Explainability ----------------
+\section{Explainability, robustness and cost}
+
+\textbf{Do attention maps point at lesions?} On 328 DDR val/test images with pixel-level lesion masks, Grad-CAM's maximum lands on a lesion in 11.6\% of images (random point: 1.0\%) and within 16\,px in 38.1\% (random 13.6\%, image centre 14.0\%); map mass on lesions is $1.17\times$ uniform. By grade (16\,px tolerance): grade 1 barely above chance (3.6\% vs 1.9\%), grade 2 good (40.7\% vs 12.1\%), grades 3--4 strong (66.0\% vs 34.6\%). The deletion curve agrees: deleting the top-20\% highlighted patches drops the predicted-grade probability 0.89$\rightarrow$0.50 (random patches: $\rightarrow$0.81; AUC 0.252 vs 0.392). Verdict stated plainly: \emph{the maps follow what the model uses, but they are coarse and nearly blind to early lesions} --- useful supporting evidence, not a lesion detector.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{results/figures/explain_examples.png}
+\caption{Grad-CAM overlays with lesion-mask outlines, 2 correctly graded examples per grade 1--4. Attribution improves markedly with severity.}
+\label{fig:cam}
+\end{figure}
+
+\textbf{Robustness} (400 DDR test images, 1 seed): QWK 0.889 clean, 0.894 darker, 0.890 brighter, 0.879 blur $\sigma{=}2$, then 0.768 blur $\sigma{=}4$, 0.773 noise (SD 10), 0.721 JPEG quality 20 --- graceful under photometric change, brittle under strong blur/compression, as expected when the signal is few-pixel lesions.
+
+\textbf{Cost.} 303.6M parameters, 607\,MB fp16 checkpoint, 59\,ms/image on GPU (batch 1, flip-averaged), 52\,ms in batches of 16, Grad-CAM +35\,ms. Screening-throughput is not the bottleneck; generalization is.
+
+% ---------------- 12 Errors/limitations ----------------
+\section{Error analysis and limitations}
+
+\textbf{Error patterns.} On DDR test, 4.15\% of images are under-graded by $\ge$2 grades, 1.01\% over-graded by $\ge$2, and 6.84\% of referable cases are missed. Galleries of missed-referable, false-referable and $\pm$2-grade errors (\texttt{results/figures/errors\_*.png}) show the expected anatomy: missed referable cases are mostly grade-2 images with sparse lesions, and false alarms are largely dark/artefact-heavy grade-0/1 images. On Messidor-2, 4.42\% referable are missed and 5.96\% falsely flagged. Per-grade recall of the final model --- DDR test: 0.99/0.44/0.73/0.68/0.89; Messidor-2: 0.83/0.44/0.75/0.65/0.29; APTOS: 0.96/0.03/0.78/0.54/0.32 --- is the honest summary of where the system works (ruling out disease; grading established disease) and where it does not (mild disease, and proliferative disease in new domains).
+
+\textbf{Limitations.}
+\begin{itemize}
+\item \emph{Domain shift is mitigated, not solved.} Zero-shot transfer to Messidor-2 costs 0.136 QWK; no threshold, temperature or cut-point fitted on DDR val transfers reliably (all tested variants are documented and rejected).
+\item \emph{Grade 1 is intrinsically ambiguous} in single-image grading; our maps and recalls say so rather than hiding it behind accuracy.
+\item \emph{Scope vs.\ the brief:} Family 1 is delivered as pre-trained encoders probed and then fine-tuned; a from-scratch autoencoder and an own self-supervised run (SimCLR/BYOL-style on DDR train) were not built and are the first future-work items, together with RETFound@336\,px and 448\,px runs.
+\item \emph{DINOv3} is evaluated with a single fine-tuning seed; its Messidor-2 comparison against the 3-seed final model is therefore indicative only.
+\item \emph{Demo} validated end-to-end on synthetic black-frame uploads (max probability deviation 0.055 vs the cached pipeline); real camera photos of screens are untested.
+\item \emph{External image credits:} normal fundus photo CC0; proliferative-DR photo public domain (NEI); eye illustration CC BY. All other figures are produced by this project.
+\end{itemize}
+
+% ---------------- 13 Conclusion ----------------
+\section{Conclusion}
+
+Starting from 414 hand-crafted descriptors (QWK 0.572) and ending at a 336\,px fine-tuned DINOv2 ensemble (0.902 on DDR test, 0.766/0.867 externally, CBIR mAP@10 0.812), the project demonstrates the full pattern-recognition chain the brief asks for --- with the uncomfortable, valuable findings included: ensembles cannot rescue frozen features under domain shift, retina-specific pre-training did not beat a generalist here, and a leak-free external evaluation is worth more than a point of in-domain QWK. The frozen manifests, leak/duplicate/contamination audits, paired-bootstrap comparisons and the retrieval demo are designed so that the next team can extend this pipeline --- adding the missing autoencoder/SSL stage, higher-resolution or domain-adapted training --- without re-litigating the split or discovering leakage after the fact.
+
+% ---------------- References ----------------
+\begin{thebibliography}{99}\small
+\bibitem{brief} UMBB, Faculty of Sciences. \emph{Module Project: Pattern Recognition --- Complete Pattern Recognition Pipeline, from Descriptor to Evaluation.} Course brief, Master 2 I2A, 2026.
+\bibitem{zhou2023} Zhou, Y. et al. A foundation model for generalizable disease detection from retinal images. \emph{Nature} 622, 156--163 (2023).
+\bibitem{retfoundrepo} RETFound official repository (checkpoints incl.\ \texttt{RETFound\_dinov2\_meh}, \texttt{RETFound\_mae\_meh}). \url{https://github.com/rmaphoh/RETFound}
+\bibitem{dinov2} Oquab, M. et al. DINOv2: Learning robust visual features without supervision. \emph{TMLR} (2024).
+\bibitem{dinov3} Siméoni, O. et al. DINOv3. arXiv:2509.03421 lineage / Meta AI (2025); timm \texttt{vit\_large\_patch16\_dinov3}.
+\bibitem{zhou2025} Zhou, Y. et al. Generalist versus specialist vision foundation models for ocular disease. arXiv (2025).
+\bibitem{green} Engelmann, J. \& Bernabeu, M.~O. RETFound-Green. \emph{Nature Communications} (2025). (Pre-training includes all of DDR --- excluded here.)
+\bibitem{revision} ReVision retinal foundation model. arXiv (2025). (Documents FLAIR pre-training on APTOS/DDR --- excluded here.)
+\bibitem{ddr} Li, N. et al. OIA-DDR dataset. \emph{Information Sciences} 501 (2019); \url{https://github.com/nkicsl/DDR-dataset}
+\bibitem{messidor} Messidor-2 image set, ADCIS/University of Burgundy (licence via consortium).
+\bibitem{krause} Krause, J. et al. Grader variability and the importance of reference standards for evaluating machine learning models for diabetic retinopathy. \emph{Ophthalmology} (2018); adjudicated Messidor-2 grades via Google Brain Kaggle release.
+\bibitem{aptos} APTOS 2019 blindness detection corpus, Aravind Eye Hospital (Kaggle).
+\bibitem{maples} MAPLES-DR. arXiv:2402.04258 (2024). (Notes duplicates in Messidor-2.)
+\bibitem{boumeshed} Boumeshed et al. Cross-dataset external validation from APTOS to Messidor-2. \emph{Diagnostics} (2026). (APTOS duplicate audit; preprocessing-consistency ablation.)
+\bibitem{orderdr} ORDER-DR. \emph{Frontiers in Endocrinology} (2026). (APTOS$\rightarrow$Messidor-2 QWK 0.896$\rightarrow$0.642.)
+\bibitem{poyrazer} Poyrazer et al. How well do frozen foundation models transfer? \emph{Frontiers in Medicine} (2026).
+\bibitem{eviproto} EviProto-DR. \emph{Frontiers in AI} (2026). (DDR QWK 0.897.)
+\bibitem{mafnet} MAFNet. \emph{Scientific Reports} (2025). (Within-dataset QWK 0.92--0.94.)
+\bibitem{denner} Denner, S. et al. Off-the-shelf foundation-model embeddings for radiology retrieval. arXiv:2403.06567 (2024).
+\bibitem{fang} Fang et al. Deep metric learning with mirror attention and fine triplet loss for fundus retrieval (2023).
+\end{thebibliography}
+
+\vspace{2mm}
+\noindent\textbf{Image credits.} Normal fundus photograph: M.~H\"aggstr\"om, CC0, Wikimedia Commons (\texttt{File:Fundus photograph of normal right eye.jpg}). Proliferative DR photograph: National Eye Institute, public domain (\texttt{File:Fundus Proliferative retinopathy EDA01.JPG}). Eye illustration: Blausen Medical (BruceBlaus), CC BY 3.0 (\texttt{File:Blausen 0312 DiabeticRetinopathy.png}). Full licence records retained in \texttt{assets/external/CREDITS.md}. All remaining figures are generated by this project's pipeline from DDR/Messidor-2/APTOS under their respective licences, for academic use.
+
+\end{document}
